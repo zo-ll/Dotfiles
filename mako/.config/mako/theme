@@ -4,8 +4,9 @@ background-color=#1e1e2ef2
 text-color=#cdd6f4
 border-color=#cba6f7
 progress-color=over #45475a
-border-size=2
-border-radius=12
+# same as labwc border.width
+border-size=5
+border-radius=0
 padding=12
 margin=10
 width=360
