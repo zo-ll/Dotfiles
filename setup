@@ -24,7 +24,7 @@
 #   scripts/          commands, linked into ~/.local/bin:
 #                       theme         switch the look of all apps
 #                       gpu-mode      ASUS MUX: hybrid | dgpu | toggle | sync
-#                       svc           optional services menu (waybar folder)
+#                       svc           optional services menu (Waybar dot)
 #                       steam-nvidia  Steam on the NVIDIA GPU
 #                       toggle-tuned, tekken8-performance  gaming helpers
 #                     and the setup helpers: system-install.sh, dotlink
@@ -201,7 +201,7 @@ cat <<'EOF'
 
 Done. Reboot, then log in to labwc on the login screen.
 After the first login:
-  nordvpn login            (start NordVPN first from the waybar folder menu)
+  nordvpn login            (start NordVPN first from the Waybar services menu)
   sudo tailscale up
   gpu-mode hybrid          (ASUS only: desktop on the iGPU; then reboot)
 
@@ -218,5 +218,5 @@ Main keys (Super = Windows key):
   Super+G      Tekken 8 on the NVIDIA GPU
 
 Window move/resize without a titlebar: Super+left drag / Super+right drag.
-Waybar folder icon: start and stop docker, NordVPN, ABRT, rsyslog.
+Waybar services dot: start and stop Docker, NordVPN, ABRT, rsyslog, and Blueman.
 EOF

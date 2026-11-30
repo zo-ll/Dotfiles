@@ -6,7 +6,7 @@
 #   svc toggle <group>   start the group if it is off, stop it if it is on
 #   svc list             show all groups and their state
 #
-# The waybar folder icon (custom/svc in group/tray-svc) runs `svc menu`.
+# The Waybar services button (custom/svc in group/tray-svc) runs `svc menu`.
 # System groups are disabled at boot (scripts/system-install.sh). Blueman
 # is a user service that labwc does not start at login.
 # /etc/polkit-1/rules.d/50-svc-toggle.rules lets wheel users toggle the

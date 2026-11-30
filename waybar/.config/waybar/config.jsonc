@@ -80,7 +80,7 @@
   "tray": {
     "spacing": 8
   },
-  // The tray and the services folder share one pill. The folder opens a
+  // The tray and services button share one block. The dot opens the
   // fuzzel menu (scripts/svc) to start and stop optional services.
   "group/tray-svc": {
     "orientation": "horizontal",
@@ -90,7 +90,7 @@
     ]
   },
   "custom/svc": {
-    "format": "󰉋",
+    "format": "●",
     "tooltip-format": "Services",
     "on-click": "~/.local/bin/svc menu"
   },

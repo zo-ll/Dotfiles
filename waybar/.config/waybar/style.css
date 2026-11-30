@@ -79,7 +79,7 @@ tooltip label { color: @text; }
 #custom-power { color: @red; padding: 0 12px 0 10px; }
 #custom-power:hover { background: @red; color: @crust; }
 
-/* The tray and services folder share one bordered block. */
+/* The tray and services button share one bordered block. */
 #tray-svc { padding: 0 6px 0 0; }
 #custom-svc { font-size: 16px; padding: 0 4px; background: transparent; color: @tray-on; }
 
