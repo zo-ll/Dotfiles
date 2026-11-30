@@ -80,7 +80,7 @@ tooltip label { color: @text; }
 #custom-power:hover { background: @red; color: @crust; }
 
 /* The tray and services button share one bordered block. */
-#tray-svc { padding: 0 6px 0 0; }
+#tray-svc { padding: 0 3px; }
 #custom-svc { font-size: 16px; padding: 0 4px; background: transparent; color: @tray-on; }
 
 /* adw-gtk3 gives buttons a minimum size; remove it in the bar */
