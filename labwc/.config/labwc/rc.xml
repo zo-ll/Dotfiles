@@ -142,6 +142,17 @@
     <keybind key="XF86AudioPrev"><action name="Execute" command="playerctl previous" /></keybind>
     <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl set 5%+" /></keybind>
     <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl set 5%-" /></keybind>
+    <!-- Dev split 70/30 in the same work area as the window rules below
+         (x 40..1879, y 80..1039, 10px gap). Super+A: focused window to the
+         left 70%. Super+Shift+A: focused window to the right 30%. -->
+    <keybind key="W-a">
+      <action name="ResizeTo" width="1278" height="950" />
+      <action name="MoveTo" x="40" y="80" />
+    </keybind>
+    <keybind key="W-S-a">
+      <action name="ResizeTo" width="532" height="950" />
+      <action name="MoveTo" x="1338" y="80" />
+    </keybind>
   </keyboard>
 
   <libinput>
@@ -168,6 +179,11 @@
     <windowRule identifier="brave-browser" type="normal">
       <action name="ResizeTo" width="1840" height="960" />
       <action name="MoveTo" x="40" y="80" />
+    </windowRule>
+    <!-- The Android emulator opens in the right 30% of the dev split -->
+    <windowRule identifier="qemu-system-x86_64" title="Android Emulator*">
+      <action name="ResizeTo" width="532" height="950" />
+      <action name="MoveTo" x="1338" y="80" />
     </windowRule>
   </windowRules>
 </labwc_config>
