@@ -1,0 +1,4 @@
+# Sourced by autostart. Look only.
+
+# Wallpaper: grey
+swaybg -c "#C0C0C0" >/dev/null 2>&1 &

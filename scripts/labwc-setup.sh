@@ -2,17 +2,22 @@
 # labwc-setup.sh — install the labwc desktop on Fedora and link its configs.
 #
 # The configs are stow packages in this repo, one per app. In each package
-# the look is a separate file from the behaviour:
+# the look lives in themes/<theme>.* next to the behaviour files. The active
+# theme file is a link to one of them, set by scripts/theme (linked to
+# ~/.local/bin/theme): `theme grey`, `theme catppuccin-mocha`.
 #
+#   app       behaviour                                 |  active theme link -> themes/
 #   labwc     rc.xml, autostart, environment, scripts/  |  themerc-override, autostart-theme
-#   waybar    config.jsonc                              |  style.css
+#   waybar    config.jsonc, style.css (rules)           |  colors.css
 #   foot      foot.ini                                  |  theme.ini
 #   fuzzel    fuzzel.ini                                |  theme.ini
 #   mako      config                                    |  theme
 #   swaylock  (flags in labwc/scripts/lock.sh)          |  config
-#   gtk       settings.ini                              |  gtk.css
-#   qt6ct     qt6ct.conf                                |  colors/Catppuccin-Mocha.conf
+#   gtk       -                                         |  settings.ini, gtk.css (3.0 and 4.0)
+#   qt6ct     colors/                                   |  qt6ct.conf
 #   yazi      package.toml, shell.sh (loaded by ~/.bashrc) |  theme.toml
+#
+# Login screen and console palette: scripts/system-install.sh (sudo).
 #
 # Usage:
 #   ./labwc-setup.sh              install packages, then link the configs
@@ -83,11 +88,14 @@ command -v yazi >/dev/null || say "NOTE: yazi is not installed (see comment abov
 say "Linking config packages"
 bash "$REPO/scripts/dotlink" labwc waybar foot fuzzel mako swaylock gtk qt6ct yazi
 
-GSET=org.gnome.desktop.interface
-gsettings set $GSET gtk-theme 'adw-gtk3-dark'
-gsettings set $GSET icon-theme 'Papirus-Dark'
-gsettings set $GSET color-scheme 'prefer-dark'
-gsettings set $GSET cursor-theme 'breeze_cursors'
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$REPO/scripts/theme" "$HOME/.local/bin/theme"
+gsettings set org.gnome.desktop.interface cursor-theme 'breeze_cursors'
+
+# Activate a theme (creates the active theme links). Keep the current one if set.
+THEME="$("$REPO/scripts/theme" | sed -n 's/^current: //p')"
+[[ -z "$THEME" || "$THEME" == none ]] && THEME=catppuccin-mocha
+"$REPO/scripts/theme" "$THEME"
 
 cat <<'EOF'
 

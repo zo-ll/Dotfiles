@@ -1,0 +1,64 @@
+# labwc theme — Grey (high contrast). Applied on top of the built-in theme.
+# Window look only (colors, borders, menus, OSD). Behaviour lives in rc.xml.
+
+# geometry
+border.width: 5
+window.titlebar.padding.width: 8
+window.titlebar.padding.height: 4
+window.button.width: 26
+window.button.height: 26
+window.button.spacing: 2
+window.button.hover.bg.corner-radius: 6
+window.label.text.justify: center
+
+# active window
+window.active.border.color: #000000
+window.active.title.bg.color: #c0c0c0
+window.active.label.text.color: #000000
+window.active.button.unpressed.image.color: #000000
+window.active.indicator.toggled-keybind.color: #000000
+window.active.shadow.size: 14
+window.active.shadow.color: #00000066
+
+# inactive window
+window.inactive.border.color: #808080
+window.inactive.title.bg.color: #b0b0b0
+window.inactive.label.text.color: #404040
+window.inactive.button.unpressed.image.color: #404040
+window.inactive.shadow.size: 8
+window.inactive.shadow.color: #00000033
+
+window.button.hover.bg.color: #a0a0a0
+
+# menus (root menu, window menu)
+menu.width.min: 180
+menu.width.max: 360
+menu.border.width: 2
+menu.border.color: #000000
+menu.items.bg.color: #c0c0c0
+menu.items.text.color: #000000
+menu.items.active.bg.color: #000000
+menu.items.active.text.color: #c0c0c0
+menu.items.padding.x: 10
+menu.items.padding.y: 5
+menu.separator.color: #808080
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+menu.title.bg.color: #b0b0b0
+menu.title.text.color: #000000
+menu.title.text.justify: center
+
+# alt-tab and workspace switcher
+osd.bg.color: #c0c0c0
+osd.border.color: #000000
+osd.border.width: 2
+osd.label.text.color: #000000
+osd.window-switcher.style-classic.item.active.bg.color: #a0a0a0
+osd.window-switcher.style-classic.item.active.border.color: #000000
+osd.window-switcher.style-thumbnail.item.active.bg.color: #a0a0a0
+osd.window-switcher.style-thumbnail.item.active.border.color: #000000
+osd.window-switcher.preview.border.color: #000000
+osd.workspace-switcher.boxes.border.width: 2
+
+magnifier.border.color: #000000

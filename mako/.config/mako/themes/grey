@@ -1,0 +1,20 @@
+# mako theme — Grey (high contrast)
+font=JetBrainsMono Nerd Font 11
+background-color=#c0c0c0
+text-color=#000000
+border-color=#000000
+progress-color=over #909090
+# same as labwc border.width
+border-size=5
+border-radius=0
+padding=12
+margin=10
+width=360
+max-icon-size=48
+icon-path=/usr/share/icons/Papirus
+
+[urgency=low]
+border-color=#808080
+
+[urgency=high]
+border-color=#000000

@@ -1,0 +1,29 @@
+# swaylock theme — Grey (high contrast). Behaviour flags are in ~/.config/labwc/scripts/lock.sh.
+color=c0c0c0
+font=JetBrainsMono Nerd Font
+font-size=22
+indicator-radius=90
+indicator-thickness=8
+indicator-idle-visible
+
+inside-color=c0c0c0
+inside-clear-color=c0c0c0
+inside-ver-color=c0c0c0
+inside-wrong-color=000000
+ring-color=000000
+ring-clear-color=808080
+ring-ver-color=404040
+ring-wrong-color=000000
+key-hl-color=ffffff
+bs-hl-color=808080
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+text-color=000000
+text-clear-color=000000
+text-ver-color=000000
+text-wrong-color=c0c0c0
+layout-bg-color=00000000
+layout-text-color=000000

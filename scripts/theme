@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# theme — switch the desktop theme.
+#
+#   theme                     show the current theme and the available ones
+#   theme <name>              switch labwc, waybar, foot, fuzzel, mako, swaylock,
+#                             GTK, Qt, yazi and tmux, then reload what is running
+#   theme <name> --system     also switch the login screen / console palette (sudo)
+#
+# Each app keeps its themes in ~/.config/<app>/themes/. The active theme file
+# (e.g. ~/.config/foot/theme.ini) is a link to one of them; this script only
+# changes those links. New foot windows and newly started GTK/Qt apps pick
+# up the change; already open ones keep the old colours.
+
+set -euo pipefail
+C="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+# active file -> theme file pattern (%s = theme name), relative to the app dir
+LINKS=(
+  "labwc/themerc-override|themes/%s.themerc"
+  "labwc/autostart-theme|themes/%s.autostart"
+  "waybar/colors.css|themes/%s.css"
+  "foot/theme.ini|themes/%s.ini"
+  "fuzzel/theme.ini|themes/%s.ini"
+  "mako/theme|themes/%s"
+  "swaylock/config|themes/%s"
+  "gtk-3.0/settings.ini|themes/%s.ini"
+  "gtk-3.0/gtk.css|themes/%s.css"
+  "gtk-4.0/settings.ini|themes/%s.ini"
+  "gtk-4.0/gtk.css|themes/%s.css"
+  "qt6ct/qt6ct.conf|themes/%s.conf"
+  "yazi/theme.toml|themes/%s.toml"
+  "tmux/theme.conf|themes/%s.conf"
+)
+
+available() { ls "$C/labwc/themes" | sed -n 's/\.themerc$//p'; }
+current() { basename "$(readlink "$C/labwc/themerc-override" 2>/dev/null)" .themerc 2>/dev/null || echo none; }
+
+if [[ $# -eq 0 ]]; then
+  echo "current: $(current)"; echo "available:"; available | sed 's/^/  /'; exit 0
+fi
+
+NAME="$1"; SYSTEM=0
+[[ "${2:-}" == "--system" ]] && SYSTEM=1
+available | grep -qx "$NAME" || { echo "theme: unknown theme '$NAME'" >&2; available >&2; exit 1; }
+
+# Check every theme file exists before changing anything.
+for entry in "${LINKS[@]}"; do
+  active="${entry%%|*}"; target="$(printf "${entry#*|}" "$NAME")"
+  [[ -e "$C/$(dirname "$active")/$target" ]] || { echo "theme: missing $C/$(dirname "$active")/$target" >&2; exit 1; }
+done
+
+for entry in "${LINKS[@]}"; do
+  active="${entry%%|*}"; target="$(printf "${entry#*|}" "$NAME")"
+  ln -sfn "$target" "$C/$active"
+done
+
+# GTK 4 / libadwaita and portals read gsettings, not settings.ini.
+GSET=org.gnome.desktop.interface
+case "$NAME" in
+  grey) gsettings set $GSET gtk-theme 'adw-gtk3';      gsettings set $GSET icon-theme 'Papirus';      gsettings set $GSET color-scheme 'default' ;;
+  *)    gsettings set $GSET gtk-theme 'adw-gtk3-dark'; gsettings set $GSET icon-theme 'Papirus-Dark'; gsettings set $GSET color-scheme 'prefer-dark' ;;
+esac
+
+# Reload what is running (only inside a labwc session).
+if pgrep -x labwc >/dev/null; then
+  kill -HUP "$(pgrep -x labwc)"
+  pkill -USR2 -x waybar || true
+  makoctl reload 2>/dev/null || true
+  pkill -x swaybg || true
+  . "$C/labwc/autostart-theme"
+fi
+tmux source-file "$C/tmux/tmux.conf" 2>/dev/null || true
+
+if [[ $SYSTEM -eq 1 ]]; then
+  [[ -f "/etc/vtrgb-$NAME" ]] || { echo "theme: /etc/vtrgb-$NAME missing; run scripts/system-install.sh" >&2; exit 1; }
+  sudo ln -sfn "vtrgb-$NAME" /etc/vtrgb-active
+  sudo setvtrgb /etc/vtrgb-active
+fi
+
+echo "theme: $NAME"

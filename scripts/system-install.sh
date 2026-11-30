@@ -2,9 +2,10 @@
 # system-install.sh — copy the system files in system/etc/ into /etc.
 #
 #   greetd/config.toml                          tuigreet login screen (layout + colour names)
-#   vtrgb-catppuccin                            console palette: colour 0 = DOS blue #0000AA,
-#                                               the rest Catppuccin Mocha (lines: R, G, B)
-#   systemd/system/greetd.service.d/palette.conf loads the palette before tuigreet starts
+#   vtrgb-<theme>                               console palettes (lines: R, G, B). The active
+#                                               one is the link /etc/vtrgb-active, switched by
+#                                               `theme <name> --system`
+#   systemd/system/greetd.service.d/palette.conf loads /etc/vtrgb-active before tuigreet starts
 #   vconsole.conf                               keymap and console font (Terminus ter-v20b)
 #
 # These are root-owned files, so they are copied (not linked). Existing files
@@ -29,6 +30,9 @@ find . -type f | sort | while read -r rel; do
   echo "updated  $dst"
 done
 
+# First install: point the active palette at Catppuccin Mocha.
+[[ -e /etc/vtrgb-active ]] || ln -sfn vtrgb-catppuccin-mocha /etc/vtrgb-active
+
 systemctl daemon-reload
-setvtrgb /etc/vtrgb-catppuccin || true
+setvtrgb /etc/vtrgb-active || true
 echo "Done. The login screen uses the new files at its next start (log out or reboot)."

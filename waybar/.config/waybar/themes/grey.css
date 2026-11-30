@@ -1,0 +1,18 @@
+/* Waybar colours — Grey (high contrast). Accents are all black. */
+@define-color base     #c0c0c0;
+@define-color mantle   #b0b0b0;
+@define-color crust    #c0c0c0;
+@define-color surface0 #a8a8a8;
+@define-color surface1 #909090;
+@define-color overlay0 #404040;
+@define-color text     #000000;
+@define-color subtext0 #404040;
+@define-color mauve    #000000;
+@define-color blue     #000000;
+@define-color sapphire #000000;
+@define-color green    #000000;
+@define-color yellow   #000000;
+@define-color peach    #000000;
+@define-color red      #000000;
+@define-color pink     #000000;
+@define-color teal     #000000;
