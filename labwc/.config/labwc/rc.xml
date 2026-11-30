@@ -9,8 +9,8 @@
          no adaptive sync. Experimental with atomic mode setting. If you
          see artefacts, start labwc with WLR_DRM_NO_ATOMIC=1. -->
     <allowTearing>fullscreen</allowTearing>
-    <!-- Space between snapped windows and the screen edges -->
-    <gap>10</gap>
+    <!-- Match Waybar's 8px side margins when snapping windows. -->
+    <gap>8</gap>
   </core>
 
   <placement>
@@ -79,24 +79,24 @@
     <keybind key="W-q"><action name="Close" /></keybind>
     <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
     <keybind key="W-m"><action name="ToggleMaximize" /></keybind>
-    <!-- Super+Shift+M: focused window fills the screen with a 40px gap -->
+    <!-- Super+Shift+M: fill the usable area with an 8px gap. -->
     <keybind key="W-S-m">
       <action name="UnMaximize" />
       <action name="UnSnap" />
       <action name="If">
         <query decoration="none" />
         <then>
-          <action name="ResizeTo" width="1840" height="960" />
+          <action name="ResizeTo" width="1904" height="1022" />
         </then>
         <else>
           <action name="If">
             <query decoration="full" />
-            <then><action name="ResizeTo" width="1830" height="916" /></then>
-            <else><action name="ResizeTo" width="1830" height="950" /></else>
+            <then><action name="ResizeTo" width="1894" height="978" /></then>
+            <else><action name="ResizeTo" width="1894" height="1012" /></else>
           </action>
         </else>
       </action>
-      <action name="MoveTo" x="40" y="80" />
+      <action name="AutoPlace" policy="center" />
     </keybind>
     <keybind key="W-n"><action name="Iconify" /></keybind>
 
@@ -142,16 +142,15 @@
     <keybind key="XF86AudioPrev"><action name="Execute" command="playerctl previous" /></keybind>
     <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl set 5%+" /></keybind>
     <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl set 5%-" /></keybind>
-    <!-- Dev split 70/30 in the same work area as the window rules below
-         (x 40..1879, y 80..1039, 10px gap). Super+A: focused window to the
-         left 70%. Super+Shift+A: focused window to the right 30%. -->
+    <!-- Dev split 70/30 with 8px margins and an 8px gap.
+         Super+A: left 70%. Super+Shift+A: right 30%. -->
     <keybind key="W-a">
-      <action name="ResizeTo" width="1278" height="950" />
-      <action name="MoveTo" x="40" y="80" />
+      <action name="ResizeTo" width="1317" height="1012" />
+      <action name="MoveTo" x="8" y="8" />
     </keybind>
     <keybind key="W-S-a">
-      <action name="ResizeTo" width="532" height="950" />
-      <action name="MoveTo" x="1338" y="80" />
+      <action name="ResizeTo" width="559" height="1012" />
+      <action name="MoveTo" x="1343" y="8" />
     </keybind>
   </keyboard>
 
@@ -163,27 +162,24 @@
     </device>
   </libinput>
 
-  <!-- Every new normal window: no titlebar (waybar shows title + controls),
-       border only, and a 40px gap on all sides.
-       Values are for the 1920x1080 laptop screen and the 40px waybar
-       (6px margin + 34px). Target outer box: x 40..1879, y 80..1039.
-       ResizeTo sizes the content: subtract 2 x border.width (5px, so 10), and
-       also the 34px titlebar when a window has one. -->
+  <!-- New normal windows have a border and no titlebar. Center them with
+       8px margins in the laptop's 1920x1038 usable area above Waybar.
+       ResizeTo sets the content size, excluding the two 5px borders. -->
   <windowRules>
     <windowRule identifier="*" type="normal">
       <action name="SetDecorations" decorations="border" />
-      <action name="ResizeTo" width="1830" height="950" />
-      <action name="MoveTo" x="40" y="80" />
+      <action name="ResizeTo" width="1894" height="1012" />
+      <action name="AutoPlace" policy="center" />
     </windowRule>
     <!-- Brave draws its own titlebar and border, so it gets the full outer size -->
     <windowRule identifier="brave-browser" type="normal">
-      <action name="ResizeTo" width="1840" height="960" />
-      <action name="MoveTo" x="40" y="80" />
+      <action name="ResizeTo" width="1904" height="1022" />
+      <action name="AutoPlace" policy="center" />
     </windowRule>
     <!-- The Android emulator opens in the right 30% of the dev split -->
     <windowRule identifier="qemu-system-x86_64" title="Android Emulator*">
-      <action name="ResizeTo" width="532" height="950" />
-      <action name="MoveTo" x="1338" y="80" />
+      <action name="ResizeTo" width="559" height="1012" />
+      <action name="MoveTo" x="1343" y="8" />
     </windowRule>
   </windowRules>
 </labwc_config>

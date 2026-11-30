@@ -1,7 +1,7 @@
 // Waybar layout and behaviour. The look is in style.css.
 {
   "layer": "top",
-  "position": "top",
+  "position": "bottom",
   "height": 34,
   "spacing": 6,
   "modules-left": [
@@ -99,7 +99,7 @@
     "tooltip": false,
     "on-click": "~/.config/labwc/scripts/power-menu.sh"
   },
-  "margin-top": 6,
+  "margin-bottom": 6,
   "margin-left": 8,
   "margin-right": 8,
   "wlr/taskbar#title": {
