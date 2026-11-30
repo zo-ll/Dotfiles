@@ -12,21 +12,28 @@ QT_QPA_PLATFORM=wayland;xcb
 QT_QPA_PLATFORMTHEME=qt6ct
 ELECTRON_OZONE_PLATFORM_HINT=auto
 
-# GPUs: this ASUS laptop has a MUX switch. In the current dGPU mode
-# (/sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode = 0)
-# the internal panel (eDP-2) is wired to the NVIDIA GPU, so labwc must use it.
-# Do NOT set WLR_DRM_DEVICES to the AMD iGPU here: the AMD GPU has no screen
-# in this mode and labwc starts with no output (the login fails).
+# GPUs: this ASUS laptop has a MUX switch. Use `gpu-mode` (scripts/gpu-mode)
+# to change it: gpu-mode hybrid | dgpu | toggle | status. Then reboot.
+#
+# dGPU mode (gpu_mux_mode = 0): the internal panel (eDP-2) is wired to the
+# NVIDIA GPU, so labwc must use it. WLR_DRM_DEVICES must NOT point at the AMD
+# iGPU: the AMD GPU has no screen in this mode and the login fails.
 # Suspend works because swayidle turns the screen off before sleep
 # (scripts/before-sleep.sh); otherwise the NVIDIA driver's suspend step hangs.
 #
-# In hybrid MUX mode (gpu_mux_mode = 1) the panel is on the AMD iGPU and games
-# render on NVIDIA through PRIME offload. DRI_PRIME=1 does not select the
-# NVIDIA GPU for Vulkan. The three lines below make every app that honours
-# them render on the NVIDIA GPU. Super+G picks the NVIDIA GPU for Tekken 8.
-#__NV_PRIME_RENDER_OFFLOAD=1
-#__VK_LAYER_NV_optimus=NVIDIA_only
-#__GLX_VENDOR_LIBRARY_NAME=nvidia
+# Hybrid mode (gpu_mux_mode = 1): the panel is on the AMD iGPU. labwc uses
+# only the AMD iGPU, so the NVIDIA GPU can power off. HDMI-A-1 and DP-9 are
+# wired to the NVIDIA GPU and do not work in this mode; USB-C DP outputs do.
+# scripts/hdmi-watch.sh sends a notification when a cable goes in there.
+# Steam starts with the PRIME offload variables from
+# ~/.local/share/applications/steam.desktop, so its games use the NVIDIA GPU.
+# DRI_PRIME=1 does not select the NVIDIA GPU for Vulkan; those variables do.
+# /dev/dri/amd-igpu is a stable link from /etc/udev/rules.d/61-amd-igpu.rules,
+# because card numbers can change between boots.
+#
+# gpu-mode writes the lines between the markers. Do not edit them by hand.
+# BEGIN gpu-mode
+# END gpu-mode
 
 # Cursor
 XCURSOR_THEME=breeze_cursors

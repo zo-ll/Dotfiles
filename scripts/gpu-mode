@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# gpu-mode — switch the ASUS MUX between hybrid (AMD iGPU desktop) and dGPU.
+#
+#   gpu-mode status   show the current and the pending mode
+#   gpu-mode hybrid   panel on the AMD iGPU; NVIDIA only for Steam/offload
+#   gpu-mode dgpu     panel on the NVIDIA GPU; HDMI works
+#   gpu-mode toggle   switch to the other mode
+#
+# The MUX change takes effect after a reboot. The script also writes the
+# WLR_DRM_DEVICES block in ~/.config/labwc/environment for the new mode.
+set -euo pipefail
+
+ENVF="$HOME/.config/labwc/environment"
+IGPU_LINK=/dev/dri/amd-igpu
+ATTR=/sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode
+
+current() { cat "$ATTR/current_value"; }
+name() { [[ $1 == 1 ]] && echo hybrid || echo dgpu; }
+
+write_env_block() { # $1 = 0 or 1
+  local tmp
+  tmp="$(mktemp)"
+  awk -v mode="$1" -v link="$IGPU_LINK" '
+    /^# BEGIN gpu-mode$/ {
+      print
+      if (mode == 1) print "WLR_DRM_DEVICES=" link
+      skip = 1; next
+    }
+    /^# END gpu-mode$/ { skip = 0 }
+    !skip { print }
+  ' "$ENVF" >"$tmp"
+  grep -q '^# BEGIN gpu-mode$' "$tmp" || { rm -f "$tmp"; echo "gpu-mode: markers missing in $ENVF" >&2; exit 1; }
+  cat "$tmp" >"$ENVF"
+  rm -f "$tmp"
+}
+
+set_mode() { # $1 = 0 or 1
+  if [[ $1 == 1 && ! -e $IGPU_LINK ]]; then
+    echo "gpu-mode: $IGPU_LINK does not exist. Install the udev rule first:" >&2
+    echo "  sudo ~/projects/Dotfiles/scripts/system-install.sh" >&2
+    exit 1
+  fi
+  # Write the labwc block first: if labwc gets the wrong value, the login fails.
+  write_env_block "$1"
+  asusctl armoury set gpu_mux_mode "$1"
+  echo "MUX set to $(name "$1"). Reboot to apply it."
+}
+
+case "${1:-status}" in
+  status)
+    echo "MUX now: $(name "$(current)")"
+    grep -A1 '^# BEGIN gpu-mode$' "$ENVF" | grep -q WLR_DRM_DEVICES \
+      && echo "labwc next login: AMD iGPU only (hybrid)" \
+      || echo "labwc next login: all GPUs (dgpu)"
+    ;;
+  hybrid) set_mode 1 ;;
+  dgpu) set_mode 0 ;;
+  toggle) [[ "$(current)" == 1 ]] && set_mode 0 || set_mode 1 ;;
+  *) sed -n '2,10p' "$0"; exit 2 ;;
+esac

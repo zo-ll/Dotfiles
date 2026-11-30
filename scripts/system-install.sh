@@ -7,6 +7,7 @@
 #                                               `theme <name> --system`
 #   systemd/system/greetd.service.d/palette.conf loads /etc/vtrgb-active before tuigreet starts
 #   vconsole.conf                               keymap and console font (Terminus ter-v20b)
+#   udev/rules.d/61-amd-igpu.rules              /dev/dri/amd-igpu link (labwc in hybrid MUX mode)
 #
 # These are root-owned files, so they are copied (not linked). Existing files
 # that differ are saved as <file>.bak-<timestamp> first.
@@ -34,5 +35,7 @@ done
 [[ -e /etc/vtrgb-active ]] || ln -sfn vtrgb-catppuccin-mocha /etc/vtrgb-active
 
 systemctl daemon-reload
+udevadm control --reload
+udevadm trigger --subsystem-match=drm
 setvtrgb /etc/vtrgb-active || true
 echo "Done. The login screen uses the new files at its next start (log out or reboot)."

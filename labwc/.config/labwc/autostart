@@ -19,3 +19,6 @@ swayidle -w \
 
 # Start kanshi only after you create ~/.config/kanshi/config (monitor profiles).
 [ -f "$HOME/.config/kanshi/config" ] && kanshi >/dev/null 2>&1 &
+
+# Hybrid MUX mode: notify when a cable goes into an NVIDIA-only port (HDMI).
+"$HOME/.config/labwc/scripts/hdmi-watch.sh" >/dev/null 2>&1 &
