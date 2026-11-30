@@ -9,9 +9,6 @@
   ],
   "modules-center": [
     "clock",
-    "custom/win-close",
-    "custom/win-min",
-    "custom/win-max",
     "wlr/taskbar#title"
   ],
   "modules-right": [
@@ -99,20 +96,5 @@
     "on-click": "activate",
     "on-click-middle": "close",
     "on-click-right": "minimize"
-  },
-  "custom/win-min": {
-    "format": "󰝥",
-    "tooltip-format": "Minimize",
-    "on-click": "~/.config/labwc/scripts/window.sh minimize"
-  },
-  "custom/win-max": {
-    "format": "󰝥",
-    "tooltip-format": "Maximize",
-    "on-click": "~/.config/labwc/scripts/window.sh maximize"
-  },
-  "custom/win-close": {
-    "format": "󰝥",
-    "tooltip-format": "Close",
-    "on-click": "~/.config/labwc/scripts/window.sh close"
   }
 }
