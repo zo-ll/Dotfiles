@@ -8,6 +8,10 @@
 #   systemd/system/greetd.service.d/palette.conf loads /etc/vtrgb-active before tuigreet starts
 #   vconsole.conf                               keymap and console font (Terminus ter-v20b)
 #   udev/rules.d/61-amd-igpu.rules              /dev/dri/amd-igpu link (labwc in hybrid MUX mode)
+#   polkit-1/rules.d/50-svc-toggle.rules        wheel users may start/stop the services below
+#
+# It also disables the optional services at boot (docker, nordvpn, abrt,
+# rsyslog) and stops them. Start them from waybar or with `svc toggle <group>`.
 #
 # These are root-owned files, so they are copied (not linked). Existing files
 # that differ are saved as <file>.bak-<timestamp> first.
@@ -38,4 +42,11 @@ systemctl daemon-reload
 udevadm control --reload
 udevadm trigger --subsystem-match=drm
 setvtrgb /etc/vtrgb-active || true
+
+# Optional services: off at boot, started on demand with scripts/svc.
+systemctl disable --now \
+  docker.socket docker.service containerd.service \
+  nordvpnd.socket nordvpnd.service \
+  abrtd.service abrt-journal-core.service abrt-oops.service abrt-xorg.service abrt-vmcore.service \
+  rsyslog.service || true
 echo "Done. The login screen uses the new files at its next start (log out or reboot)."

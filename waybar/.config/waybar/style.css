@@ -26,7 +26,7 @@ tooltip label { color: @text; }
 
 /* shared pill look */
 #custom-apps, #workspaces, #taskbar, #clock, #power-profiles-daemon,
-#network, #pulseaudio, #backlight, #battery, #tray, #custom-power {
+#network, #pulseaudio, #backlight, #battery, #custom-power {
   background: @surface0;
   border-radius: 0;
   padding: 0 10px;
@@ -76,11 +76,17 @@ tooltip label { color: @text; }
 #battery.warning:not(.charging)  { color: @peach; }
 #battery.critical:not(.charging) { color: @crust; background: @red; }
 
-#tray { padding: 0 8px; }
+#tray { padding: 0 6px 0 8px; }
 #tray > .needs-attention { background: @red; border-radius: 0; }
 
 #custom-power { color: @red; padding: 0 12px 0 10px; }
 #custom-power:hover { background: @red; color: @crust; }
+
+/* group/tray-svc: the tray and the services folder (custom/svc) in one
+   pill. The pill look is on the group, not on the modules in it. The folder
+   looks like a tray icon: a plain glyph in @tray-on (theme colour). */
+#tray-svc { background: @surface0; margin: 4px 0; padding: 0 6px 0 0; }
+#custom-svc { font-size: 16px; padding: 0 4px; background: transparent; color: @tray-on; }
 
 /* adw-gtk3 gives buttons a minimum size; remove it in the bar */
 #taskbar button, #workspaces button { min-height: 0; min-width: 0; border: none; box-shadow: none; }

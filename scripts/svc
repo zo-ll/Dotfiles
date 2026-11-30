@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# svc — start and stop optional system services.
+#
+#   svc menu             fuzzel menu with all groups; pick one to toggle it.
+#                        The menu opens again until you press Escape.
+#   svc toggle <group>   start the group if it is off, stop it if it is on
+#   svc list             show all groups and their state
+#
+# The waybar folder icon (custom/svc in group/tray-svc) runs `svc menu`.
+# The services are disabled at boot (scripts/system-install.sh). A start
+# lasts until you stop it or reboot. The polkit rule
+# /etc/polkit-1/rules.d/50-svc-toggle.rules lets wheel users start and stop
+# only these units with no password. Keep the unit lists the same there.
+set -uo pipefail
+
+declare -A NAME UNITS
+NAME[docker]="Docker";   UNITS[docker]="docker.socket docker.service containerd.service"
+NAME[vpn]="NordVPN";     UNITS[vpn]="nordvpnd.socket nordvpnd.service"
+NAME[abrt]="ABRT";       UNITS[abrt]="abrtd.service abrt-journal-core.service abrt-oops.service abrt-xorg.service"
+NAME[rsyslog]="rsyslog"; UNITS[rsyslog]="rsyslog.service"
+ORDER=(docker vpn abrt rsyslog)
+
+group_ok() { [[ -n ${1:-} && -n ${UNITS[$1]:-} ]] || { echo "svc: unknown group '${1:-}' (${ORDER[*]})" >&2; exit 2; }; }
+
+# The group is "on" when its first service unit runs.
+main_unit() { local u; for u in ${UNITS[$1]}; do [[ $u == *.service ]] && { echo "$u"; return; }; done; }
+is_on() { systemctl is-active --quiet "$(main_unit "$1")"; }
+# Groups whose service is installed on this machine (others are left out).
+installed() { local g; for g in "${ORDER[@]}"; do
+  [[ -n "$(systemctl list-unit-files --no-legend "$(main_unit "$g")" 2>/dev/null)" ]] && echo "$g"; done; }
+
+toggle() {
+  local g=$1 verb units err
+  read -ra units <<<"${UNITS[$g]}"
+  if is_on "$g"; then verb=stop; else verb=start; fi
+  # Stop services before their sockets, so that the sockets do not restart them.
+  [[ $verb == stop ]] && mapfile -t units < <(printf '%s\n' "${units[@]}" | tac)
+  if ! err="$(systemctl --no-ask-password "$verb" "${units[@]}" 2>&1)"; then
+    notify-send -u critical -a svc "${NAME[$g]}: $verb failed" "$err" 2>/dev/null || echo "$err" >&2
+    return 1
+  fi
+}
+
+menu() {
+  local lines g pick groups
+  mapfile -t groups < <(installed)
+  [[ ${#groups[@]} -gt 0 ]] || { notify-send -a svc "No optional services installed" 2>/dev/null; return 0; }
+  while :; do
+    lines=()
+    for g in "${groups[@]}"; do
+      if is_on "$g"; then lines+=("󰐾  ${NAME[$g]}  (on)"); else lines+=("󰄰  ${NAME[$g]}  (off)"); fi
+    done
+    pick="$(printf '%s\n' "${lines[@]}" | fuzzel --dmenu --index --prompt 'Services: ' --lines "${#groups[@]}")" || return 0
+    [[ $pick =~ ^[0-9]+$ ]] || return 0
+    toggle "${groups[$pick]}"
+  done
+}
+
+case "${1:-}" in
+  menu) menu ;;
+  toggle) group_ok "${2:-}"; toggle "$2" ;;
+  list) for g in $(installed); do printf '%-8s %s\n' "$g" "$(is_on "$g" && echo on || echo off)"; done ;;
+  *) sed -n '2,13p' "$0"; exit 2 ;;
+esac

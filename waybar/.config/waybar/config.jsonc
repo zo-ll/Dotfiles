@@ -17,7 +17,7 @@
     "pulseaudio",
     "backlight",
     "battery",
-    "tray",
+    "group/tray-svc",
     "custom/power"
   ],
   "ext/workspaces": {
@@ -79,6 +79,20 @@
   },
   "tray": {
     "spacing": 8
+  },
+  // The tray and the services folder share one pill. The folder opens a
+  // fuzzel menu (scripts/svc) to start and stop optional system services.
+  "group/tray-svc": {
+    "orientation": "horizontal",
+    "modules": [
+      "tray",
+      "custom/svc"
+    ]
+  },
+  "custom/svc": {
+    "format": "󰉋",
+    "tooltip-format": "Services",
+    "on-click": "~/.local/bin/svc menu"
   },
   "custom/power": {
     "format": "󰐥",
