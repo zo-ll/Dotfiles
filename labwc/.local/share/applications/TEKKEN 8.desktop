@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=TEKKEN 8
+Comment=Play this game on Steam
+Exec=/home/az/.local/bin/steam-nvidia steam://rungameid/1778820
+Icon=steam_icon_1778820
+Terminal=false
+Type=Application
+Categories=Game;

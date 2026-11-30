@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# steam-nvidia — start Steam so that it and its games render on the NVIDIA GPU.
+# In hybrid MUX mode the desktop uses only Mesa (labwc environment sets
+# __EGL_VENDOR_LIBRARY_FILENAMES). Steam must not inherit that, and it needs
+# the PRIME offload variables. In dGPU mode these variables do no harm.
+unset __EGL_VENDOR_LIBRARY_FILENAMES
+export __NV_PRIME_RENDER_OFFLOAD=1
+export __VK_LAYER_NV_optimus=NVIDIA_only
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+exec /usr/bin/steam "$@"

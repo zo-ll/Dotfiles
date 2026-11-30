@@ -16,6 +16,7 @@ if command -v nvidia-smi >/dev/null 2>&1; then
   export __NV_PRIME_RENDER_OFFLOAD=1
   export __VK_LAYER_NV_optimus=NVIDIA_only
   export __GLX_VENDOR_LIBRARY_NAME=nvidia
+  unset __EGL_VENDOR_LIBRARY_FILENAMES
 fi
 
 steam_pid() { pgrep -x steam 2>/dev/null | head -1 || true; }

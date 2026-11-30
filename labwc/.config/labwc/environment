@@ -25,15 +25,16 @@ ELECTRON_OZONE_PLATFORM_HINT=auto
 # only the AMD iGPU, so the NVIDIA GPU can power off. HDMI-A-1 and DP-9 are
 # wired to the NVIDIA GPU and do not work in this mode; USB-C DP outputs do.
 # scripts/hdmi-watch.sh sends a notification when a cable goes in there.
-# Steam starts with the PRIME offload variables from
-# ~/.local/share/applications/steam.desktop, so its games use the NVIDIA GPU.
+# Desktop apps load only the Mesa EGL library (below), so they do not open
+# the NVIDIA GPU. Steam starts through scripts/steam-nvidia, which undoes
+# that and sets the PRIME offload variables, so games use the NVIDIA GPU.
 # DRI_PRIME=1 does not select the NVIDIA GPU for Vulkan; those variables do.
 # /dev/dri/amd-igpu is a stable link from /etc/udev/rules.d/61-amd-igpu.rules,
 # because card numbers can change between boots.
 #
-# gpu-mode writes the lines between the markers. Do not edit them by hand.
-# BEGIN gpu-mode
-# END gpu-mode
+# The hybrid-mode lines (WLR_DRM_DEVICES, __EGL_VENDOR_LIBRARY_FILENAMES) are
+# in environment.d/gpu-mode.env. gpu-mode writes that file for the MUX mode;
+# it is machine state, so it is not in git.
 
 # Cursor
 XCURSOR_THEME=breeze_cursors

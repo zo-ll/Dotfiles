@@ -1,47 +1,51 @@
 #!/usr/bin/env bash
 # gpu-mode — switch the ASUS MUX between hybrid (AMD iGPU desktop) and dGPU.
 #
-#   gpu-mode status   show the current and the pending mode
+#   gpu-mode status   show the MUX mode and the labwc GPU settings
 #   gpu-mode hybrid   panel on the AMD iGPU; NVIDIA only for Steam/offload
 #   gpu-mode dgpu     panel on the NVIDIA GPU; HDMI works
 #   gpu-mode toggle   switch to the other mode
+#   gpu-mode sync     write the labwc settings for the current MUX mode
+#                     (no MUX change; the master setup script runs this)
 #
-# The MUX change takes effect after a reboot. The script also writes the
-# WLR_DRM_DEVICES block in ~/.config/labwc/environment for the new mode.
+# A MUX change takes effect after a reboot. The labwc settings for the mode
+# go in ~/.config/labwc/environment.d/gpu-mode.env (machine state, not in git):
+#   hybrid: labwc uses only /dev/dri/amd-igpu, and apps load only Mesa EGL,
+#           so the NVIDIA GPU can power off. Steam uses scripts/steam-nvidia.
+#   dgpu:   the file is empty; labwc must use the NVIDIA GPU for the panel.
 set -euo pipefail
 
-ENVF="$HOME/.config/labwc/environment"
+ENVF="${XDG_CONFIG_HOME:-$HOME/.config}/labwc/environment.d/gpu-mode.env"
 IGPU_LINK=/dev/dri/amd-igpu
 ATTR=/sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode
+
+[[ -r $ATTR/current_value ]] || { echo "gpu-mode: no ASUS MUX on this machine ($ATTR)" >&2; exit 1; }
 
 current() { cat "$ATTR/current_value"; }
 name() { [[ $1 == 1 ]] && echo hybrid || echo dgpu; }
 
-write_env_block() { # $1 = 0 or 1
-  local tmp
-  tmp="$(mktemp)"
-  awk -v mode="$1" -v link="$IGPU_LINK" '
-    /^# BEGIN gpu-mode$/ {
-      print
-      if (mode == 1) print "WLR_DRM_DEVICES=" link
-      skip = 1; next
-    }
-    /^# END gpu-mode$/ { skip = 0 }
-    !skip { print }
-  ' "$ENVF" >"$tmp"
-  grep -q '^# BEGIN gpu-mode$' "$tmp" || { rm -f "$tmp"; echo "gpu-mode: markers missing in $ENVF" >&2; exit 1; }
-  cat "$tmp" >"$ENVF"
-  rm -f "$tmp"
+write_env() { # $1 = 0 (dgpu) or 1 (hybrid)
+  mkdir -p "$(dirname "$ENVF")"
+  {
+    echo "# Written by gpu-mode for MUX mode: $(name "$1"). Do not edit by hand."
+    if [[ $1 == 1 ]]; then
+      echo "WLR_DRM_DEVICES=$IGPU_LINK"
+      echo "__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+    fi
+  } >"$ENVF"
+}
+
+check_link() { # hybrid needs the stable iGPU link, else the login fails
+  [[ -e $IGPU_LINK ]] && return
+  echo "gpu-mode: $IGPU_LINK does not exist. Install the udev rule first:" >&2
+  echo "  ~/projects/Dotfiles/scripts/system-install.sh" >&2
+  exit 1
 }
 
 set_mode() { # $1 = 0 or 1
-  if [[ $1 == 1 && ! -e $IGPU_LINK ]]; then
-    echo "gpu-mode: $IGPU_LINK does not exist. Install the udev rule first:" >&2
-    echo "  sudo ~/projects/Dotfiles/scripts/system-install.sh" >&2
-    exit 1
-  fi
-  # Write the labwc block first: if labwc gets the wrong value, the login fails.
-  write_env_block "$1"
+  [[ $1 == 1 ]] && check_link
+  # Write the labwc settings first: if labwc gets the wrong value, the login fails.
+  write_env "$1"
   asusctl armoury set gpu_mux_mode "$1"
   echo "MUX set to $(name "$1"). Reboot to apply it."
 }
@@ -49,12 +53,16 @@ set_mode() { # $1 = 0 or 1
 case "${1:-status}" in
   status)
     echo "MUX now: $(name "$(current)")"
-    grep -A1 '^# BEGIN gpu-mode$' "$ENVF" | grep -q WLR_DRM_DEVICES \
+    grep -q '^WLR_DRM_DEVICES=' "$ENVF" 2>/dev/null \
       && echo "labwc next login: AMD iGPU only (hybrid)" \
       || echo "labwc next login: all GPUs (dgpu)"
     ;;
   hybrid) set_mode 1 ;;
   dgpu) set_mode 0 ;;
   toggle) [[ "$(current)" == 1 ]] && set_mode 0 || set_mode 1 ;;
-  *) sed -n '2,10p' "$0"; exit 2 ;;
+  sync)
+    m="$(current)"; [[ $m == 1 ]] && check_link
+    write_env "$m"; echo "labwc settings written for $(name "$m") mode: $ENVF"
+    ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
 esac
