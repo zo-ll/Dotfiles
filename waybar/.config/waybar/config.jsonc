@@ -25,7 +25,7 @@
     "on-click": "activate"
   },
   "clock": {
-    "format": "󰅐  {:%H:%M}",
+    "format": "{:%H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
   "power-profiles-daemon": {
