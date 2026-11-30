@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tuned ON — Performance
+Comment=Enable tuned with throughput-performance profile
+Exec=/home/az/.local/bin/toggle-tuned on
+Icon=preferences-system-performance
+Categories=System;Settings;
+Terminal=false

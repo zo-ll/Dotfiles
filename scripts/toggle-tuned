@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Toggle CPU governor mode
+#   toggle-tuned on     — start tuned, apply performance profile (governor forced)
+#   toggle-tuned off    — stop tuned, set powersave governor (manual control)
+#   toggle-tuned toggle — switch between on/off
+#   toggle-tuned status — show current state
+
+set -euo pipefail
+
+if [[ $EUID -ne 0 ]]; then
+    exec sudo "$0" "$@"
+fi
+
+GOVERNOR_FILE="/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"
+EPP_FILE="/sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference"
+
+notify() {
+    local urgency="$1" title="$2" body="$3"
+    if command -v notify-send &>/dev/null; then
+        sudo -u "$SUDO_USER" DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u "$SUDO_USER")/bus \
+            notify-send -u "$urgency" -a "toggle-tuned" "$title" "$body" 2>/dev/null || true
+    fi
+}
+
+current_governor() {
+    if [[ -f "$GOVERNOR_FILE" ]]; then
+        cat "$GOVERNOR_FILE"
+    else
+        echo "unknown"
+    fi
+}
+
+tuned_is_active() {
+    systemctl is-active tuned.service &>/dev/null
+}
+
+show_status() {
+    echo "=== Status ==="
+    if tuned_is_active; then
+        profile=$(tuned-adm active 2>/dev/null | head -1)
+        echo "tuned:  RUNNING ($profile)"
+    else
+        echo "tuned:  STOPPED"
+    fi
+    echo "governor: $(current_governor)"
+    if [[ -f "$EPP_FILE" ]]; then
+        echo "EPP:      $(cat "$EPP_FILE")"
+    fi
+}
+
+mode_on() {
+    echo "→ Starting tuned (performance profile)..."
+    # Unmask if previously masked
+    if [[ "$(systemctl is-enabled tuned.service 2>/dev/null)" = "masked" ]]; then
+        systemctl unmask tuned tuned-ppd 2>/dev/null || true
+    fi
+    systemctl enable --now tuned tuned-ppd 2>/dev/null || true
+    systemctl start tuned tuned-ppd 2>/dev/null || true
+    sleep 1
+    tuned-adm profile throughput-performance 2>/dev/null || true
+    profile=$(tuned-adm active 2>/dev/null | head -1)
+    echo "✓ tuned ON — $profile"
+    notify normal "Performance Mode" "Tuned active\nGovernor: $(current_governor)"
+}
+
+mode_off() {
+    echo "→ Stopping tuned (free governor)..."
+    # Stop tuned — tuned-ppd auto-stops (Requires=tuned.service)
+    systemctl stop tuned tuned-ppd 2>/dev/null || true
+    # Don't disable or mask — just stop for now
+    # Set all CPUs to powersave as a sensible default
+    for cpu_gov in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
+        echo powersave > "$cpu_gov" 2>/dev/null || true
+    done
+    for cpu_epp in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do
+        echo power > "$cpu_epp" 2>/dev/null || true
+    done
+    echo "✓ tuned OFF — governor is free (currently: $(current_governor))"
+    notify normal "Powersave Mode" "Tuned stopped\nGovernor: $(current_governor)\nYou can now change it manually"
+}
+
+case "${1:-status}" in
+    on|1|enable|start|performance)
+        mode_on
+        ;;
+    off|0|disable|stop|powersave)
+        mode_off
+        ;;
+    toggle)
+        if tuned_is_active; then
+            mode_off
+        else
+            mode_on
+        fi
+        ;;
+    status|show|--status)
+        show_status
+        ;;
+    *)
+        echo "Usage: $0 {on|off|toggle|status}"
+        echo ""
+        show_status
+        exit 1
+        ;;
+esac

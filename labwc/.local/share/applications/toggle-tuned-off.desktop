@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tuned OFF — Powersave
+Comment=Disable tuned and set powersave governor
+Exec=/home/az/.local/bin/toggle-tuned off
+Icon=energy-saving
+Categories=System;Settings;
+Terminal=false

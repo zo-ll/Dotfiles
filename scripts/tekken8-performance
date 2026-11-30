@@ -1,0 +1,76 @@
+#!/usr/bin/python3 -I
+"""Hold the Performance profile while the Steam launch command runs."""
+
+import signal
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+
+import dbus
+
+
+SERVICE = "net.hadess.PowerProfiles"
+
+
+def release_performance(profiles, properties, cookie):
+    try:
+        profiles.ReleaseProfile(cookie, signature="u", timeout=10)
+    except dbus.DBusException:
+        # TuneD can cancel the hold when it sees a firmware profile change.
+        pass
+
+    # Let TuneD process the firmware events before checking for a stale profile.
+    for _ in range(2):
+        time.sleep(0.5)
+        active = properties.Get(SERVICE, "ActiveProfile", timeout=10)
+        holds = properties.Get(SERVICE, "ActiveProfileHolds", timeout=10)
+        if active == "performance" and not holds:
+            properties.Set(SERVICE, "ActiveProfile", "balanced", signature="ssv", timeout=10)
+
+
+@contextmanager
+def performance_profile():
+    bus = None
+    cookie = None
+    try:
+        try:
+            bus = dbus.SystemBus(private=True)
+            proxy = bus.get_object(SERVICE, "/net/hadess/PowerProfiles", introspect=False)
+            profiles = dbus.Interface(proxy, SERVICE)
+            properties = dbus.Interface(proxy, dbus.PROPERTIES_IFACE)
+            cookie = profiles.HoldProfile(
+                "performance", "Playing TEKKEN 8", "steam.app.1778820",
+                signature="sss", timeout=10,
+            )
+        except dbus.DBusException as error:
+            print(f"TEKKEN 8: could not hold Performance: {error}", file=sys.stderr)
+        yield
+    finally:
+        if bus is not None:
+            try:
+                if cookie is not None:
+                    release_performance(profiles, properties, cookie)
+            except dbus.DBusException as error:
+                print(f"TEKKEN 8: could not confirm profile restore: {error}", file=sys.stderr)
+            finally:
+                bus.close()
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("Usage: tekken8-performance COMMAND [ARG ...]")
+    with performance_profile(), subprocess.Popen(sys.argv[1:]) as child:
+        def forward_term(signum, _frame):
+            child.send_signal(signum)
+
+        previous = signal.signal(signal.SIGTERM, forward_term)
+        try:
+            status = child.wait()
+        finally:
+            signal.signal(signal.SIGTERM, previous)
+    return status if status >= 0 else 128 - status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

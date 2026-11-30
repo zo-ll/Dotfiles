@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Tuned
+Comment=Toggle tuned daemon (performance / powersave)
+Exec=/home/az/.local/bin/toggle-tuned toggle
+Icon=energy-saving
+Categories=System;Settings;
+Terminal=false
