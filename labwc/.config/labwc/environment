@@ -1,0 +1,27 @@
+# Read by labwc at startup. Plain KEY=VALUE lines, no shell expansion.
+XKB_DEFAULT_LAYOUT=it
+XKB_DEFAULT_MODEL=pc105
+XKB_DEFAULT_OPTIONS=caps:swapescape
+
+# Terminal used by fuzzel for terminal apps
+TERMINAL=foot
+
+# Wayland for toolkits
+MOZ_ENABLE_WAYLAND=1
+QT_QPA_PLATFORM=wayland;xcb
+QT_QPA_PLATFORMTHEME=qt6ct
+ELECTRON_OZONE_PLATFORM_HINT=auto
+
+# Hybrid GPU: wlroots normally drives the session on the AMD iGPU.
+# The NVIDIA GPU has no outputs, so a game must render there and the frames
+# are copied back (PRIME offload). DRI_PRIME=1 does not select the NVIDIA GPU
+# for Vulkan. Uncomment the three lines below only if you want every app
+# that honours them to render on the NVIDIA GPU. Super+G picks the NVIDIA
+# GPU for Tekken 8 alone.
+#__NV_PRIME_RENDER_OFFLOAD=1
+#__VK_LAYER_NV_optimus=NVIDIA_only
+#__GLX_VENDOR_LIBRARY_NAME=nvidia
+
+# Cursor
+XCURSOR_THEME=breeze_cursors
+XCURSOR_SIZE=24

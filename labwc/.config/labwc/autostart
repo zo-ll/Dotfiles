@@ -1,0 +1,19 @@
+# Sourced by labwc with sh at startup.
+
+# Look: wallpaper and anything else that only changes how the desktop looks.
+. "$HOME/.config/labwc/autostart-theme"
+
+waybar >/dev/null 2>&1 &
+mako >/dev/null 2>&1 &
+/usr/libexec/lxqt-policykit-agent >/dev/null 2>&1 &
+blueman-applet >/dev/null 2>&1 &
+wl-paste --watch cliphist store >/dev/null 2>&1 &
+
+LOCK="$HOME/.config/labwc/scripts/lock.sh"
+swayidle -w \
+  timeout 300 "$LOCK" \
+  timeout 600 'wlopm --off \*' resume 'wlopm --on \*' \
+  before-sleep "$LOCK" >/dev/null 2>&1 &
+
+# Start kanshi only after you create ~/.config/kanshi/config (monitor profiles).
+[ -f "$HOME/.config/kanshi/config" ] && kanshi >/dev/null 2>&1 &

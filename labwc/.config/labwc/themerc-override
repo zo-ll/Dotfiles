@@ -1,0 +1,64 @@
+# labwc theme — Catppuccin Mocha. Applied on top of the built-in theme.
+# Window look only (colors, borders, menus, OSD). Behaviour lives in rc.xml.
+
+# geometry
+border.width: 5
+window.titlebar.padding.width: 8
+window.titlebar.padding.height: 4
+window.button.width: 26
+window.button.height: 26
+window.button.spacing: 2
+window.button.hover.bg.corner-radius: 6
+window.label.text.justify: center
+
+# active window
+window.active.border.color: #cba6f7
+window.active.title.bg.color: #1e1e2e
+window.active.label.text.color: #cdd6f4
+window.active.button.unpressed.image.color: #cdd6f4
+window.active.indicator.toggled-keybind.color: #f38ba8
+window.active.shadow.size: 14
+window.active.shadow.color: #11111b99
+
+# inactive window
+window.inactive.border.color: #313244
+window.inactive.title.bg.color: #181825
+window.inactive.label.text.color: #6c7086
+window.inactive.button.unpressed.image.color: #6c7086
+window.inactive.shadow.size: 8
+window.inactive.shadow.color: #11111b66
+
+window.button.hover.bg.color: #45475a
+
+# menus (root menu, window menu)
+menu.width.min: 180
+menu.width.max: 360
+menu.border.width: 2
+menu.border.color: #313244
+menu.items.bg.color: #1e1e2e
+menu.items.text.color: #cdd6f4
+menu.items.active.bg.color: #cba6f7
+menu.items.active.text.color: #11111b
+menu.items.padding.x: 10
+menu.items.padding.y: 5
+menu.separator.color: #45475a
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+menu.title.bg.color: #181825
+menu.title.text.color: #cba6f7
+menu.title.text.justify: center
+
+# alt-tab and workspace switcher
+osd.bg.color: #1e1e2e
+osd.border.color: #cba6f7
+osd.border.width: 2
+osd.label.text.color: #cdd6f4
+osd.window-switcher.style-classic.item.active.bg.color: #313244
+osd.window-switcher.style-classic.item.active.border.color: #cba6f7
+osd.window-switcher.style-thumbnail.item.active.bg.color: #313244
+osd.window-switcher.style-thumbnail.item.active.border.color: #cba6f7
+osd.window-switcher.preview.border.color: #cba6f7
+osd.workspace-switcher.boxes.border.width: 2
+
+magnifier.border.color: #cba6f7

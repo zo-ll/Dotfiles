@@ -1,0 +1,4 @@
+# Sourced by autostart. Look only.
+
+# Wallpaper: DOS / BIOS blue
+swaybg -c "#0000AA" >/dev/null 2>&1 &

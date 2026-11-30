@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <!-- Right-click on the desktop. Lists installed apps dynamically. -->
+  <menu id="root-menu" label="" execute="labwc-menu-generator -p -t foot" />
+</openbox_menu>

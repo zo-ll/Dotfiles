@@ -1,0 +1,122 @@
+/* Waybar — Catppuccin Mocha (matches foot) */
+@define-color base     #1e1e2e;
+@define-color mantle   #181825;
+@define-color crust    #11111b;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color text     #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color mauve    #cba6f7;
+@define-color blue     #89b4fa;
+@define-color sapphire #74c7ec;
+@define-color green    #a6e3a1;
+@define-color yellow   #f9e2af;
+@define-color peach    #fab387;
+@define-color red      #f38ba8;
+@define-color pink     #f5c2e7;
+@define-color teal     #94e2d5;
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: alpha(@base, 0.92);
+  color: @text;
+  border: 2px solid @surface0;
+  border-radius: 0;
+}
+
+tooltip {
+  background: @mantle;
+  border: 1px solid @surface1;
+  border-radius: 0;
+}
+tooltip label { color: @text; }
+
+/* shared pill look */
+#custom-apps, #workspaces, #taskbar, #clock, #power-profiles-daemon,
+#network, #pulseaudio, #backlight, #battery, #tray, #custom-power {
+  background: @surface0;
+  border-radius: 0;
+  padding: 0 10px;
+  margin: 4px 0;
+}
+
+.modules-left  { margin-left: 4px; }
+.modules-right { margin-right: 4px; }
+
+#custom-apps { color: @blue; font-size: 16px; padding: 0 12px 0 10px; }
+#custom-apps:hover { background: @surface1; }
+
+#workspaces { padding: 0 4px; }
+#workspaces button {
+  color: @overlay0;
+  padding: 0 6px;
+  margin: 3px 1px;
+  border-radius: 0;
+  background: transparent;
+}
+#workspaces button.active { color: @crust; background: @mauve; }
+#workspaces button.urgent { color: @crust; background: @red; }
+#workspaces button:hover  { color: @text; background: @surface1; box-shadow: none; }
+
+#taskbar { padding: 0 4px; }
+#taskbar button { padding: 0 6px; margin: 3px 1px; border-radius: 0; }
+#taskbar button.active { background: @surface1; }
+#taskbar button:hover  { background: @surface1; box-shadow: none; }
+#taskbar.empty { background: transparent; padding: 0; }
+
+#clock { color: @mauve; font-weight: bold; }
+
+#power-profiles-daemon             { color: @teal; }
+#power-profiles-daemon.performance { color: @peach; }
+#power-profiles-daemon.power-saver { color: @green; }
+
+#network              { color: @sapphire; }
+#network.disconnected { color: @red; }
+
+#pulseaudio       { color: @blue; }
+#pulseaudio.muted { color: @overlay0; }
+
+#backlight { color: @yellow; }
+
+#battery          { color: @green; }
+#battery.charging { color: @teal; }
+#battery.warning:not(.charging)  { color: @peach; }
+#battery.critical:not(.charging) { color: @crust; background: @red; }
+
+#tray { padding: 0 8px; }
+#tray > .needs-attention { background: @red; border-radius: 0; }
+
+#custom-power { color: @red; padding: 0 12px 0 10px; }
+#custom-power:hover { background: @red; color: @crust; }
+
+/* adw-gtk3 gives buttons a minimum size; remove it in the bar */
+#taskbar button, #workspaces button { min-height: 0; min-width: 0; border: none; box-shadow: none; }
+
+/* Focused window title (labwc titlebar replacement). Only the active
+   window's button is visible; it is listed first (active-first), so the
+   hidden buttons only add empty space after it. Keep this module last. */
+#taskbar.title { background: transparent; padding: 0; }
+#taskbar.title button:not(.active),
+#taskbar.title button:not(.active) * {
+  min-width: 0; min-height: 0; padding: 0; margin: 0;
+  border: none; font-size: 0; opacity: 0;
+}
+#taskbar.title button.active { background: transparent; color: @text; padding: 0; margin: 4px 0 4px 10px; }
+#taskbar.title button.active:hover { background: transparent; box-shadow: none; }
+
+/* Window controls, mac style: close, minimize, maximize as coloured dots */
+#custom-win-close, #custom-win-min, #custom-win-max {
+  background: transparent; padding: 0 3px; margin: 4px 0; font-size: 15px;
+}
+#custom-win-close { color: @red; margin-left: 10px; }
+#custom-win-min   { color: @yellow; }
+#custom-win-max   { color: @green; }
+#custom-win-close:hover, #custom-win-min:hover, #custom-win-max:hover { color: alpha(@text, 0.9); }

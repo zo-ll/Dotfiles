@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<labwc_config>
+
+  <core>
+    <!-- Enable VRR while a window is in fullscreen mode. -->
+    <adaptiveSync>fullscreen</adaptiveSync>
+    <!-- Allow tearing in fullscreen when the game asks for it.
+         'fullscreenForced' tears every fullscreen window: lower latency,
+         no adaptive sync. Experimental with atomic mode setting. If you
+         see artefacts, start labwc with WLR_DRM_NO_ATOMIC=1. -->
+    <allowTearing>fullscreen</allowTearing>
+    <!-- Space between snapped windows and the screen edges -->
+    <gap>10</gap>
+  </core>
+
+  <placement>
+    <!-- New windows go where they overlap other windows the least -->
+    <policy>automatic</policy>
+  </placement>
+
+  <!-- Master/stack areas. Super+H/K/J snap the focused window into them. -->
+  <regions>
+    <region name="master"       x="0%"  y="0%"  width="60%" height="100%" />
+    <region name="stack"        x="60%" y="0%"  width="40%" height="100%" />
+    <region name="stack-top"    x="60%" y="0%"  width="40%" height="50%" />
+    <region name="stack-bottom" x="60%" y="50%" width="40%" height="50%" />
+  </regions>
+
+  <!-- Look settings that labwc reads only from rc.xml. Colours are in
+       themerc-override next to this file. -->
+  <theme>
+    <icon>Papirus-Dark</icon>
+    <cornerRadius>0</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+    <font place="ActiveWindow"><name>JetBrainsMono Nerd Font</name><size>10</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>JetBrainsMono Nerd Font</name><size>10</size></font>
+    <font place="MenuHeader"><name>JetBrainsMono Nerd Font</name><size>10</size><weight>bold</weight></font>
+    <font place="MenuItem"><name>JetBrainsMono Nerd Font</name><size>10</size></font>
+    <font place="OnScreenDisplay"><name>JetBrainsMono Nerd Font</name><size>10</size></font>
+  </theme>
+
+  <desktops number="4">
+    <popupTime>500</popupTime>
+    <names>
+      <name>1</name>
+      <name>2</name>
+      <name>3</name>
+      <name>4</name>
+    </names>
+  </desktops>
+
+  <keyboard>
+    <numlock>on</numlock>
+    <repeatRate>25</repeatRate>
+    <repeatDelay>600</repeatDelay>
+
+    <!-- Keep the labwc defaults (Alt-Tab, Super-arrows snapping, Alt-F4 ...).
+         The bindings below add to them or replace them. -->
+    <default />
+
+    <!-- Apps -->
+    <keybind key="W-Return"><action name="Execute" command="foot" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="fuzzel" /></keybind>
+    <keybind key="W-space"><action name="Execute" command="fuzzel" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="foot yazi" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="xdg-open https://" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="/home/az/.config/labwc/scripts/clipboard.sh" /></keybind>
+    <keybind key="W-g"><action name="Execute" command="/home/az/.config/labwc/scripts/tekken8.sh" /></keybind>
+
+    <!-- Session -->
+    <keybind key="W-l"><action name="Execute" command="/home/az/.config/labwc/scripts/lock.sh" /></keybind>
+    <keybind key="W-S-e"><action name="Execute" command="/home/az/.config/labwc/scripts/power-menu.sh" /></keybind>
+    <keybind key="W-S-r"><action name="Reconfigure" /></keybind>
+
+    <!-- Windows -->
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
+    <keybind key="W-m"><action name="ToggleMaximize" /></keybind>
+    <!-- Super+Shift+M: focused window fills the screen with a 40px gap -->
+    <keybind key="W-S-m">
+      <action name="UnMaximize" />
+      <action name="UnSnap" />
+      <action name="If">
+        <query decoration="none" />
+        <then>
+          <action name="ResizeTo" width="1840" height="960" />
+        </then>
+        <else>
+          <action name="If">
+            <query decoration="full" />
+            <then><action name="ResizeTo" width="1830" height="916" /></then>
+            <else><action name="ResizeTo" width="1830" height="950" /></else>
+          </action>
+        </else>
+      </action>
+      <action name="MoveTo" x="40" y="80" />
+    </keybind>
+    <keybind key="W-n"><action name="Iconify" /></keybind>
+
+    <!-- Master/stack (manual tiling) -->
+    <keybind key="W-h"><action name="SnapToRegion" region="master" /></keybind>
+    <keybind key="W-S-h"><action name="SnapToRegion" region="stack" /></keybind>
+    <keybind key="W-k"><action name="SnapToRegion" region="stack-top" /></keybind>
+    <keybind key="W-j"><action name="SnapToRegion" region="stack-bottom" /></keybind>
+    <keybind key="W-u"><action name="UnSnap" /></keybind>
+
+    <!-- Workspaces -->
+    <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4" /></keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" follow="yes" /></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" follow="yes" /></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="yes" /></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="yes" /></keybind>
+    <!-- Italian layout: Shift+1..4 type ! " £ $, so match those keysyms too -->
+    <keybind key="W-S-exclam"><action name="SendToDesktop" to="1" follow="yes" /></keybind>
+    <keybind key="W-exclam"><action name="SendToDesktop" to="1" follow="yes" /></keybind>
+    <keybind key="W-S-quotedbl"><action name="SendToDesktop" to="2" follow="yes" /></keybind>
+    <keybind key="W-quotedbl"><action name="SendToDesktop" to="2" follow="yes" /></keybind>
+    <keybind key="W-S-sterling"><action name="SendToDesktop" to="3" follow="yes" /></keybind>
+    <keybind key="W-sterling"><action name="SendToDesktop" to="3" follow="yes" /></keybind>
+    <keybind key="W-S-dollar"><action name="SendToDesktop" to="4" follow="yes" /></keybind>
+    <keybind key="W-dollar"><action name="SendToDesktop" to="4" follow="yes" /></keybind>
+    <keybind key="C-W-Left"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="C-W-Right"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
+
+    <!-- Screenshots -->
+    <keybind key="Print"><action name="Execute" command="/home/az/.config/labwc/scripts/screenshot.sh region" /></keybind>
+    <keybind key="S-Print"><action name="Execute" command="/home/az/.config/labwc/scripts/screenshot.sh full" /></keybind>
+
+    <!-- Hardware keys -->
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" /></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+    <keybind key="XF86AudioMicMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" /></keybind>
+    <keybind key="XF86AudioPlay"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="XF86AudioNext"><action name="Execute" command="playerctl next" /></keybind>
+    <keybind key="XF86AudioPrev"><action name="Execute" command="playerctl previous" /></keybind>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl set 5%+" /></keybind>
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl set 5%-" /></keybind>
+  </keyboard>
+
+  <libinput>
+    <device category="touchpad">
+      <naturalScroll>yes</naturalScroll>
+      <tap>yes</tap>
+      <disableWhileTyping>yes</disableWhileTyping>
+    </device>
+  </libinput>
+
+  <!-- Every new normal window: no titlebar (waybar shows title + controls),
+       border only, and a 40px gap on all sides.
+       Values are for the 1920x1080 laptop screen and the 40px waybar
+       (6px margin + 34px). Target outer box: x 40..1879, y 80..1039.
+       ResizeTo sizes the content: subtract 2 x border.width (5px, so 10), and
+       also the 34px titlebar when a window has one. -->
+  <windowRules>
+    <windowRule identifier="*" type="normal">
+      <action name="SetDecorations" decorations="border" />
+      <action name="ResizeTo" width="1830" height="950" />
+      <action name="MoveTo" x="40" y="80" />
+    </windowRule>
+    <!-- Brave draws its own titlebar and border, so it gets the full outer size -->
+    <windowRule identifier="brave-browser" type="normal">
+      <action name="ResizeTo" width="1840" height="960" />
+      <action name="MoveTo" x="40" y="80" />
+    </windowRule>
+  </windowRules>
+</labwc_config>

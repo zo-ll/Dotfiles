@@ -1,0 +1,19 @@
+# mako theme — Catppuccin Mocha
+font=JetBrainsMono Nerd Font 11
+background-color=#1e1e2ef2
+text-color=#cdd6f4
+border-color=#cba6f7
+progress-color=over #45475a
+border-size=2
+border-radius=12
+padding=12
+margin=10
+width=360
+max-icon-size=48
+icon-path=/usr/share/icons/Papirus-Dark
+
+[urgency=low]
+border-color=#45475a
+
+[urgency=high]
+border-color=#fab387

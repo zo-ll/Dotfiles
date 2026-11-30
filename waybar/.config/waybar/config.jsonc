@@ -1,0 +1,118 @@
+// Waybar layout and behaviour. The look is in style.css.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 6,
+  "modules-left": [
+    "ext/workspaces"
+  ],
+  "modules-center": [
+    "clock",
+    "custom/win-close",
+    "custom/win-min",
+    "custom/win-max",
+    "wlr/taskbar#title"
+  ],
+  "modules-right": [
+    "power-profiles-daemon",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "tray",
+    "custom/power"
+  ],
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate"
+  },
+  "clock": {
+    "format": "󰅐  {:%H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": "󰗑",
+      "performance": "󰓅",
+      "balanced": "󰗑",
+      "power-saver": "󰌪"
+    }
+  },
+  "network": {
+    "format-wifi": "󰖩  {essid}",
+    "format-ethernet": "󰈀  wired",
+    "format-disconnected": "󰖪  off",
+    "tooltip-format": "{ifname} {ipaddr}",
+    "on-click": "foot nmtui"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰖁  muted",
+    "format-icons": {
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "backlight": {
+    "format": "󰃟  {percent}%",
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 10
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-icons": [
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰁹"
+    ]
+  },
+  "tray": {
+    "spacing": 8
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip": false,
+    "on-click": "~/.config/labwc/scripts/power-menu.sh"
+  },
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "wlr/taskbar#title": {
+    "format": "{title:.50}",
+    "tooltip-format": "{title}",
+    "active-first": true,
+    "icon-size": 1,
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "on-click-right": "minimize"
+  },
+  "custom/win-min": {
+    "format": "󰝥",
+    "tooltip-format": "Minimize",
+    "on-click": "~/.config/labwc/scripts/window.sh minimize"
+  },
+  "custom/win-max": {
+    "format": "󰝥",
+    "tooltip-format": "Maximize",
+    "on-click": "~/.config/labwc/scripts/window.sh maximize"
+  },
+  "custom/win-close": {
+    "format": "󰝥",
+    "tooltip-format": "Close",
+    "on-click": "~/.config/labwc/scripts/window.sh close"
+  }
+}
