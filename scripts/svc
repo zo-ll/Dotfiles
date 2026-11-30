@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# svc — start and stop optional system services.
+# svc — start and stop optional services.
 #
 #   svc menu             fuzzel menu with all groups; pick one to toggle it.
 #                        The menu opens again until you press Escape.
@@ -7,27 +7,37 @@
 #   svc list             show all groups and their state
 #
 # The waybar folder icon (custom/svc in group/tray-svc) runs `svc menu`.
-# The services are disabled at boot (scripts/system-install.sh). A start
-# lasts until you stop it or reboot. The polkit rule
-# /etc/polkit-1/rules.d/50-svc-toggle.rules lets wheel users start and stop
-# only these units with no password. Keep the unit lists the same there.
+# System groups are disabled at boot (scripts/system-install.sh). Blueman
+# is a user service that labwc does not start at login.
+# /etc/polkit-1/rules.d/50-svc-toggle.rules lets wheel users toggle the
+# system units without a password. Keep those unit lists in sync.
 set -uo pipefail
 
-declare -A NAME UNITS
+declare -A NAME UNITS SCOPE
 NAME[docker]="Docker";   UNITS[docker]="docker.socket docker.service containerd.service"
 NAME[vpn]="NordVPN";     UNITS[vpn]="nordvpnd.socket nordvpnd.service"
 NAME[abrt]="ABRT";       UNITS[abrt]="abrtd.service abrt-journal-core.service abrt-oops.service abrt-xorg.service"
 NAME[rsyslog]="rsyslog"; UNITS[rsyslog]="rsyslog.service"
-ORDER=(docker vpn abrt rsyslog)
+NAME[blueman]="Blueman (Bluetooth tray)"; UNITS[blueman]="blueman-applet.service"; SCOPE[blueman]=user
+ORDER=(docker vpn abrt rsyslog blueman)
 
 group_ok() { [[ -n ${1:-} && -n ${UNITS[$1]:-} ]] || { echo "svc: unknown group '${1:-}' (${ORDER[*]})" >&2; exit 2; }; }
 
 # The group is "on" when its first service unit runs.
 main_unit() { local u; for u in ${UNITS[$1]}; do [[ $u == *.service ]] && { echo "$u"; return; }; done; }
-is_on() { systemctl is-active --quiet "$(main_unit "$1")"; }
+service_ctl() {
+  local g=$1
+  shift
+  if [[ ${SCOPE[$g]:-} == user ]]; then
+    systemctl --user "$@"
+  else
+    systemctl "$@"
+  fi
+}
+is_on() { service_ctl "$1" is-active --quiet "$(main_unit "$1")"; }
 # Groups whose service is installed on this machine (others are left out).
 installed() { local g; for g in "${ORDER[@]}"; do
-  [[ -n "$(systemctl list-unit-files --no-legend "$(main_unit "$g")" 2>/dev/null)" ]] && echo "$g"; done; }
+  [[ -n "$(service_ctl "$g" list-unit-files --no-legend "$(main_unit "$g")" 2>/dev/null)" ]] && echo "$g"; done; }
 
 toggle() {
   local g=$1 verb units err
@@ -35,7 +45,7 @@ toggle() {
   if is_on "$g"; then verb=stop; else verb=start; fi
   # Stop services before their sockets, so that the sockets do not restart them.
   [[ $verb == stop ]] && mapfile -t units < <(printf '%s\n' "${units[@]}" | tac)
-  if ! err="$(systemctl --no-ask-password "$verb" "${units[@]}" 2>&1)"; then
+  if ! err="$(service_ctl "$g" --no-ask-password "$verb" "${units[@]}" 2>&1)"; then
     notify-send -u critical -a svc "${NAME[$g]}: $verb failed" "$err" 2>/dev/null || echo "$err" >&2
     return 1
   fi

@@ -17,4 +17,4 @@
 @define-color pink     #000000;
 @define-color teal     #000000;
 /* tray-style icon colour (custom/svc in group/tray-svc) */
-@define-color tray-on  #ffffff;
+@define-color tray-on  #000000;

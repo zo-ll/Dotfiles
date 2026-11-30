@@ -81,7 +81,7 @@
     "spacing": 8
   },
   // The tray and the services folder share one pill. The folder opens a
-  // fuzzel menu (scripts/svc) to start and stop optional system services.
+  // fuzzel menu (scripts/svc) to start and stop optional services.
   "group/tray-svc": {
     "orientation": "horizontal",
     "modules": [

@@ -1,7 +1,7 @@
 // Let local, active wheel users start and stop the optional services in
 // the waybar services menu (scripts/svc), with no password.
 // Only start and stop: enable, disable and other units still ask.
-// Keep this list the same as UNITS in scripts/svc.
+// Keep this list the same as the system units in scripts/svc.
 polkit.addRule(function (action, subject) {
   var units = [
     "docker.socket", "docker.service", "containerd.service",
