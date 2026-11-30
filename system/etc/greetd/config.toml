@@ -1,0 +1,6 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --time-format '%H:%M  ·  %A %d %B' --greeting 'welcome back' --remember --remember-session --asterisks --asterisks-char '•' --width 56 --window-padding 2 --container-padding 2 --prompt-padding 1 --sessions /usr/share/wayland-sessions --cmd labwc --power-shutdown 'systemctl poweroff' --power-reboot 'systemctl reboot' --theme 'container=black;border=magenta;title=magenta;greet=lightmagenta;text=white;prompt=magenta;input=white;time=blue;action=darkgray;button=magenta'"
+user = "greetd"
