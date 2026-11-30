@@ -10,8 +10,9 @@ blueman-applet >/dev/null 2>&1 &
 wl-paste --watch cliphist store >/dev/null 2>&1 &
 
 LOCK="$HOME/.config/labwc/scripts/lock.sh"
+# Lock after 10 min idle (600 s), then turn the screen off.
 swayidle -w \
-  timeout 300 "$LOCK" \
+  timeout 600 "$LOCK" \
   timeout 600 'wlopm --off \*' resume 'wlopm --on \*' \
   before-sleep "$HOME/.config/labwc/scripts/before-sleep.sh" \
   after-resume 'wlopm --on \*' >/dev/null 2>&1 &
