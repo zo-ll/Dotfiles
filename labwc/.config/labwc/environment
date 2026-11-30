@@ -12,12 +12,18 @@ QT_QPA_PLATFORM=wayland;xcb
 QT_QPA_PLATFORMTHEME=qt6ct
 ELECTRON_OZONE_PLATFORM_HINT=auto
 
-# Hybrid GPU: wlroots normally drives the session on the AMD iGPU.
-# The NVIDIA GPU has no outputs, so a game must render there and the frames
-# are copied back (PRIME offload). DRI_PRIME=1 does not select the NVIDIA GPU
-# for Vulkan. Uncomment the three lines below only if you want every app
-# that honours them to render on the NVIDIA GPU. Super+G picks the NVIDIA
-# GPU for Tekken 8 alone.
+# GPUs: this ASUS laptop has a MUX switch. In the current dGPU mode
+# (/sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode = 0)
+# the internal panel (eDP-2) is wired to the NVIDIA GPU, so labwc must use it.
+# Do NOT set WLR_DRM_DEVICES to the AMD iGPU here: the AMD GPU has no screen
+# in this mode and labwc starts with no output (the login fails).
+# Suspend works because swayidle turns the screen off before sleep
+# (scripts/before-sleep.sh); otherwise the NVIDIA driver's suspend step hangs.
+#
+# In hybrid MUX mode (gpu_mux_mode = 1) the panel is on the AMD iGPU and games
+# render on NVIDIA through PRIME offload. DRI_PRIME=1 does not select the
+# NVIDIA GPU for Vulkan. The three lines below make every app that honours
+# them render on the NVIDIA GPU. Super+G picks the NVIDIA GPU for Tekken 8.
 #__NV_PRIME_RENDER_OFFLOAD=1
 #__VK_LAYER_NV_optimus=NVIDIA_only
 #__GLX_VENDOR_LIBRARY_NAME=nvidia

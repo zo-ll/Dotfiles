@@ -13,7 +13,8 @@ LOCK="$HOME/.config/labwc/scripts/lock.sh"
 swayidle -w \
   timeout 300 "$LOCK" \
   timeout 600 'wlopm --off \*' resume 'wlopm --on \*' \
-  before-sleep "$LOCK" >/dev/null 2>&1 &
+  before-sleep "$HOME/.config/labwc/scripts/before-sleep.sh" \
+  after-resume 'wlopm --on \*' >/dev/null 2>&1 &
 
 # Start kanshi only after you create ~/.config/kanshi/config (monitor profiles).
 [ -f "$HOME/.config/kanshi/config" ] && kanshi >/dev/null 2>&1 &
