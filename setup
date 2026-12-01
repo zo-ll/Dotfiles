@@ -92,6 +92,8 @@ if [[ $PACKAGES_STEP -eq 1 ]]; then
     wlrctl wtype
     # idle, lock, screen power, displays
     swayidle swaylock wlopm wlr-randr kanshi
+    # pactl for audio-idle-inhibit.sh (no screen lock while audio plays)
+    pulseaudio-utils
     # screenshots and clipboard
     grim slurp wl-clipboard cliphist
     # tray applets and hardware keys
