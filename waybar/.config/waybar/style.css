@@ -69,9 +69,10 @@ tooltip label { color: @text; }
 #backlight { color: @yellow; }
 
 #battery          { color: @green; }
-#battery.charging { color: @teal; }
+/* Charging: pastel yellow. 10 % or lower and not charging: red. */
+#battery.charging { color: @battery-alert-fg; background: @battery-charging; }
 #battery.warning:not(.charging)  { color: @peach; }
-#battery.critical:not(.charging) { color: @crust; background: @red; }
+#battery.critical:not(.charging):not(.plugged) { color: @battery-alert-fg; background: @battery-low; }
 
 #tray { padding: 0 6px 0 8px; }
 #tray > .needs-attention { background: @red; border-radius: 0; }

@@ -18,3 +18,7 @@
 @define-color teal     #94e2d5;
 /* tray-style icon colour (custom/svc in group/tray-svc) */
 @define-color tray-on  #cdd6f4;
+/* battery: background when charging, and at 10 % or lower */
+@define-color battery-charging #f9e2af;
+@define-color battery-low      #f38ba8;
+@define-color battery-alert-fg #11111b;
