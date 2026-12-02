@@ -171,6 +171,11 @@
       <action name="ResizeTo" width="1894" height="1012" />
       <action name="AutoPlace" policy="center" />
     </windowRule>
+    <!-- VSCodium requests client decorations. Give it the same labwc border as Foot. -->
+    <windowRule identifier="com.visualstudio.CodeOSS" type="normal">
+      <action name="SetDecorations" decorations="border" forceSSD="yes" />
+      <action name="AutoPlace" policy="center" />
+    </windowRule>
     <!-- Brave draws its own titlebar and border, so it gets the full outer size -->
     <windowRule identifier="brave-browser" type="normal">
       <action name="ResizeTo" width="1904" height="1022" />

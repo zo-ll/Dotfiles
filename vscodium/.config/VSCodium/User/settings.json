@@ -1,0 +1,52 @@
+{
+    "window.titleBarStyle": "native",
+    "window.customTitleBarVisibility": "never",
+    "window.menuBarVisibility": "toggle",
+    "workbench.experimental.modernUI": false,
+    "workbench.sash.size": 5,
+    "workbench.navigationControl.enabled": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "workbench.startupEditor": "none",
+    "workbench.colorTheme": "Light 2026",
+    "workbench.colorCustomizations": {
+        "[Light 2026]": {
+            "editor.background": "#C0C0C0",
+            "editor.foreground": "#000000",
+            "editorGutter.background": "#C0C0C0",
+            "editorGroupHeader.noTabsBackground": "#C0C0C0",
+            "editor.selectionBackground": "#A0A0A0",
+            "editorGroup.border": "#000000",
+            "sideBar.background": "#C0C0C0",
+            "sideBar.foreground": "#000000",
+            "sideBar.border": "#000000",
+            "panel.background": "#C0C0C0",
+            "panel.border": "#000000",
+            "sash.hoverBorder": "#000000",
+            "terminal.background": "#C0C0C0",
+            "terminal.foreground": "#000000",
+            "titleBar.activeBackground": "#C0C0C0",
+            "titleBar.activeForeground": "#000000",
+            "titleBar.inactiveBackground": "#B0B0B0",
+            "titleBar.inactiveForeground": "#404040"
+        }
+    },
+    "workbench.activityBar.location": "hidden",
+    "workbench.statusBar.visible": false,
+    "window.commandCenter": false,
+    "security.workspace.trust.enabled": false,
+    "workbench.iconTheme": null,
+    "editor.minimap.enabled": false,
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.showTabs": "none",
+    "breadcrumbs.enabled": false,
+    "editor.fontSize": 16,
+    "editor.glyphMargin": false,
+    "editor.lineHeight": 2,
+    "editor.lineNumbers": "off",
+    "terminal.integrated.env.linux": {
+        "DOTFILES_NO_AUTO_TMUX": "1"
+    },
+    "terminal.integrated.initialHint": false
+}

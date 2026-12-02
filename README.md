@@ -58,6 +58,7 @@ test the AMD desktop path before setting up NVIDIA offload.
 | `labwc/.config/labwc/` | Session startup, idle timers, key bindings, and their helper scripts. |
 | `waybar/.config/waybar/` | Panel config and themes. No separate installer. |
 | `tmux/.config/tmux/` | tmux config and its helper scripts. |
+| `vscodium/.config/VSCodium/User/` | Optional VSCodium user settings. |
 | `scripts/` | Shared commands such as `theme`, `svc`, and `dotlink`. `bootstrap` is separate and sets up SSH and tmux on Debian or Ubuntu. |
 
 Edit the files in the repo. The corresponding files in `~/.config` are links,
@@ -65,6 +66,14 @@ not separate copies. New files need links before the desktop can use them.
 
 `system/etc/` and `system/repos/` contain optional system configs.
 `./setup` does not install these files.
+
+## VSCodium settings
+
+Run `bash scripts/dotlink --config-only vscodium` to link the settings.
+The command keeps any existing `~/.config/VSCodium/User/settings.json`.
+The integrated terminal sets `DOTFILES_NO_AUTO_TMUX=1`. If your `.bashrc`
+starts tmux automatically, make it skip the attach when this variable is `1`.
+These settings disable Workspace Trust. Enable it if you open unfamiliar workspaces.
 
 ## Check the result
 
