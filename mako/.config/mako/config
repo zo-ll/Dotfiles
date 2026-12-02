@@ -7,3 +7,7 @@ layer=overlay
 
 [urgency=high]
 default-timeout=0
+
+# Battery warnings stay critical, but their popups close after 10 seconds.
+[app-name=battery urgency=high]
+default-timeout=10000
