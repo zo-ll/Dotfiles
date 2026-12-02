@@ -41,10 +41,12 @@
     "workbench.editor.enablePreview": false,
     "workbench.editor.showTabs": "none",
     "breadcrumbs.enabled": false,
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', monospace",
     "editor.fontSize": 16,
     "editor.glyphMargin": false,
     "editor.lineHeight": 2,
     "editor.lineNumbers": "off",
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', monospace",
     "terminal.integrated.env.linux": {
         "DOTFILES_NO_AUTO_TMUX": "1"
     },
