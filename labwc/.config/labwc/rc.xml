@@ -65,14 +65,14 @@
     <keybind key="W-Return"><action name="Execute" command="foot" /></keybind>
     <keybind key="W-d"><action name="Execute" command="fuzzel" /></keybind>
     <keybind key="W-space"><action name="Execute" command="fuzzel" /></keybind>
-    <keybind key="W-e"><action name="Execute" command="foot yazi" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="foot sh -c 'if command -v yazi &gt;/dev/null; then exec yazi; else exec nnn; fi'" /></keybind>
     <keybind key="W-b"><action name="Execute" command="xdg-open https://" /></keybind>
-    <keybind key="W-v"><action name="Execute" command="/home/az/.config/labwc/scripts/clipboard.sh" /></keybind>
-    <keybind key="W-g"><action name="Execute" command="/home/az/.config/labwc/scripts/tekken8.sh" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="&quot;~/.config/labwc/scripts/clipboard.sh&quot;" /></keybind>
+    <keybind key="W-g"><action name="Execute" command="&quot;~/.config/labwc/scripts/tekken8.sh&quot;" /></keybind>
 
     <!-- Session -->
-    <keybind key="W-l"><action name="Execute" command="/home/az/.config/labwc/scripts/lock.sh" /></keybind>
-    <keybind key="W-S-e"><action name="Execute" command="/home/az/.config/labwc/scripts/power-menu.sh" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="&quot;~/.config/labwc/scripts/lock.sh&quot;" /></keybind>
+    <keybind key="W-S-e"><action name="Execute" command="&quot;~/.config/labwc/scripts/power-menu.sh&quot;" /></keybind>
     <keybind key="W-S-r"><action name="Reconfigure" /></keybind>
 
     <!-- Windows -->
@@ -129,8 +129,8 @@
     <keybind key="C-W-Right"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
 
     <!-- Screenshots -->
-    <keybind key="Print"><action name="Execute" command="/home/az/.config/labwc/scripts/screenshot.sh region" /></keybind>
-    <keybind key="S-Print"><action name="Execute" command="/home/az/.config/labwc/scripts/screenshot.sh full" /></keybind>
+    <keybind key="Print"><action name="Execute" command="&quot;~/.config/labwc/scripts/screenshot.sh&quot; region" /></keybind>
+    <keybind key="S-Print"><action name="Execute" command="&quot;~/.config/labwc/scripts/screenshot.sh&quot; full" /></keybind>
 
     <!-- Hardware keys -->
     <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" /></keybind>

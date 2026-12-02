@@ -14,6 +14,7 @@ set -euo pipefail
 REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
 TARGET="${TARGET:-$HOME}"
 MODE="link"
+CONFIG_ONLY=0
 
 # ── Helpers ───────────────────────────────────────────────────────────────
 info() { printf "\033[34m→\033[0m %s\n" "$1"; }
@@ -32,9 +33,10 @@ link_pkg() {
     # Find all files (not dirs) in the package, strip the package prefix
     find "$pkg_dir" -type f -o -type l | while read -r src; do
         # Get relative path inside the package (e.g., .config/tmux/tmux.conf)
-        local rel="${src#$pkg_dir/}"
+        local rel="${src#"$pkg_dir"/}"
+        if (( CONFIG_ONLY )) && [[ $rel != .config/* ]]; then continue; fi
         local dst="$TARGET/$rel"
-        local dst_dir="$(dirname "$dst")"
+        local dst_dir="${dst%/*}"
 
         mkdir -p "$dst_dir"
 
@@ -60,7 +62,7 @@ unlink_pkg() {
     fi
 
     find "$pkg_dir" -type f -o -type l | while read -r src; do
-        local rel="${src#$pkg_dir/}"
+        local rel="${src#"$pkg_dir"/}"
         local dst="$TARGET/$rel"
 
         if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
@@ -79,9 +81,15 @@ if [ "${1:-}" = "-D" ]; then
     shift
 fi
 
+if [[ $MODE == link && ${1:-} == --config-only ]]; then
+    CONFIG_ONLY=1
+    shift
+fi
+
 if [ $# -eq 0 ]; then
-    echo "Usage: stow.sh [-D] <pkg> [pkg ...]" >&2
-    echo "  -D    unlink packages instead of linking" >&2
+    echo "Usage: dotlink [-D | --config-only] <pkg> [pkg ...]" >&2
+    echo "  -D             unlink packages instead of linking" >&2
+    echo "  --config-only  link only files under .config/" >&2
     exit 1
 fi
 

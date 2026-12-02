@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu>
-  <!-- Right-click on the desktop. Lists installed apps dynamically. -->
-  <menu id="root-menu" label="" execute="labwc-menu-generator -p -t foot" />
+  <!-- Right-click on the desktop. Use the packaged generator if available. -->
+  <menu id="root-menu" label="" execute="sh -c 'exec sh &quot;$HOME/.config/labwc/scripts/menu.sh&quot;'" />
 </openbox_menu>

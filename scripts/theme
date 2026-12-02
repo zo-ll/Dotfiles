@@ -5,6 +5,7 @@
 #   theme <name>              switch labwc, waybar, foot, fuzzel, mako, swaylock,
 #                             GTK, Qt, yazi and tmux, then reload what is running
 #   theme <name> --system     also switch the login screen / console palette (sudo)
+#   theme --init              initialize missing links without reloading any apps
 #
 # Each app keeps its themes in ~/.config/<app>/themes/. The active theme file
 # (e.g. ~/.config/foot/theme.ini) is a link to one of them; this script only
@@ -32,27 +33,48 @@ LINKS=(
   "tmux/theme.conf|themes/%s.conf"
 )
 
-available() { ls "$C/labwc/themes" | sed -n 's/\.themerc$//p'; }
+available() {
+  local file
+  for file in "$C/labwc/themes/"*.themerc; do
+    [[ -e $file ]] || continue
+    basename "$file" .themerc
+  done
+}
 current() { basename "$(readlink "$C/labwc/themerc-override" 2>/dev/null)" .themerc 2>/dev/null || echo none; }
 
 if [[ $# -eq 0 ]]; then
   echo "current: $(current)"; echo "available:"; available | sed 's/^/  /'; exit 0
 fi
 
-NAME="$1"; SYSTEM=0
+INIT=0
+SYSTEM=0
+NAME="$1"
+if [[ $NAME == --init ]]; then
+  INIT=1
+  NAME="$(current)"
+  if ! available | grep -Fx "$NAME" >/dev/null; then NAME=grey; fi
+fi
 [[ "${2:-}" == "--system" ]] && SYSTEM=1
-available | grep -qx "$NAME" || { echo "theme: unknown theme '$NAME'" >&2; available >&2; exit 1; }
+available | grep -Fx "$NAME" >/dev/null || { echo "theme: unknown theme '$NAME'" >&2; available >&2; exit 1; }
 
 # Check every theme file exists before changing anything.
 for entry in "${LINKS[@]}"; do
-  active="${entry%%|*}"; target="$(printf "${entry#*|}" "$NAME")"
+  active="${entry%%|*}"; pattern="${entry#*|}"; target="${pattern//%s/$NAME}"
+  if [[ $active == tmux/* && ! -d $C/tmux/themes ]]; then continue; fi
   [[ -e "$C/$(dirname "$active")/$target" ]] || { echo "theme: missing $C/$(dirname "$active")/$target" >&2; exit 1; }
 done
 
 for entry in "${LINKS[@]}"; do
-  active="${entry%%|*}"; target="$(printf "${entry#*|}" "$NAME")"
-  ln -sfn "$target" "$C/$active"
+  active="${entry%%|*}"; pattern="${entry#*|}"; target="${pattern//%s/$NAME}"
+  if [[ $active == tmux/* && ! -d $C/tmux/themes ]]; then continue; fi
+  if (( INIT )); then
+    [[ -e $C/$active || -L $C/$active ]] && continue
+    ln -s -- "$target" "$C/$active"
+  else
+    ln -sfn "$target" "$C/$active"
+  fi
 done
+if (( INIT )); then exit 0; fi
 
 # GTK 4 / libadwaita and portals read gsettings, not settings.ini.
 GSET=org.gnome.desktop.interface
@@ -67,6 +89,7 @@ if pgrep -x labwc >/dev/null; then
   pkill -USR2 -x waybar || true
   makoctl reload 2>/dev/null || true
   pkill -x swaybg || true
+  # shellcheck disable=SC1091
   . "$C/labwc/autostart-theme"
 fi
 tmux source-file "$C/tmux/tmux.conf" 2>/dev/null || true

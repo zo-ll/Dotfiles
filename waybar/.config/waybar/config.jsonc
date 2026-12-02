@@ -42,7 +42,7 @@
     "format-ethernet": "󰈀  wired",
     "format-disconnected": "󰖪  off",
     "tooltip-format": "{ifname} {ipaddr}",
-    "on-click": "foot nmtui"
+    "on-click": "command -v nmtui >/dev/null && foot nmtui"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",

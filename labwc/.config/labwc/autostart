@@ -1,11 +1,21 @@
+#!/bin/sh
 # Sourced by labwc with sh at startup.
 
+# Make the Wayland display available to the portals started by D-Bus.
+export XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-labwc}"
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1
+
 # Look: wallpaper and anything else that only changes how the desktop looks.
-. "$HOME/.config/labwc/autostart-theme"
+# shellcheck disable=SC1091
+[ ! -f "$HOME/.config/labwc/autostart-theme" ] || . "$HOME/.config/labwc/autostart-theme"
 
 waybar >/dev/null 2>&1 &
 mako >/dev/null 2>&1 &
-/usr/libexec/lxqt-policykit-agent >/dev/null 2>&1 &
+if command -v lxqt-policykit-agent >/dev/null; then
+  lxqt-policykit-agent >/dev/null 2>&1 &
+elif [ -x /usr/libexec/lxqt-policykit-agent ]; then
+  /usr/libexec/lxqt-policykit-agent >/dev/null 2>&1 &
+fi
 wl-paste --watch cliphist store >/dev/null 2>&1 &
 
 LOCK="$HOME/.config/labwc/scripts/lock.sh"
