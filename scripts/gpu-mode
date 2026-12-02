@@ -6,7 +6,7 @@
 #   gpu-mode dgpu     panel on the NVIDIA GPU; HDMI works
 #   gpu-mode toggle   switch to the other mode
 #   gpu-mode sync     write the labwc settings for the current MUX mode
-#                     (no MUX change; the master setup script runs this)
+#                     without changing the MUX
 #
 # A MUX change takes effect after a reboot. The labwc settings for the mode
 # go in ~/.config/labwc/environment.d/gpu-mode.env (machine state, not in git):
@@ -37,8 +37,8 @@ write_env() { # $1 = 0 (dgpu) or 1 (hybrid)
 
 check_link() { # hybrid needs the stable iGPU link, else the login fails
   [[ -e $IGPU_LINK ]] && return
-  echo "gpu-mode: $IGPU_LINK does not exist. Install the udev rule first:" >&2
-  echo "  ~/projects/Dotfiles/scripts/system-install.sh" >&2
+  echo "gpu-mode: $IGPU_LINK does not exist." >&2
+  echo "Install the local rule from Dotfiles (system/etc/udev/rules.d/61-amd-igpu.rules) into /etc/udev/rules.d/, then reboot." >&2
   exit 1
 }
 

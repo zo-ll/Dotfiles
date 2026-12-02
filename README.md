@@ -17,6 +17,8 @@ From the checkout, as the user who will log in to the desktop:
 `--plan` does not install packages, write files, or change services.
 `--with-dev` adds Neovim, tmux, ripgrep, fd, and fzf.
 `--no-login` leaves the greeter and default boot target alone.
+Use `./setup --config-only` to link missing desktop configs after a repo update.
+It does not install packages, use `sudo`, or restart the session.
 
 | Base install | Repositories | Differences |
 | --- | --- | --- |
@@ -48,9 +50,21 @@ set the ASUS MUX, install Steam, Docker, or VPN clients, add third-party package
 repositories, or disable any existing system services. On the hybrid GPU laptop,
 test the AMD desktop path before setting up NVIDIA offload.
 
-The old Fedora installer is still available as `./setup-fedora-legacy`.
-It can stop Docker, NordVPN, ABRT, and rsyslog. Do not run it on a server that
-needs those services.
+## Where scripts live
+
+| Path | Purpose |
+| --- | --- |
+| `setup` and `scripts/setup/` | Desktop installer and distro package lists. |
+| `labwc/.config/labwc/` | Session startup, idle timers, key bindings, and their helper scripts. |
+| `waybar/.config/waybar/` | Panel config and themes. No separate installer. |
+| `tmux/.config/tmux/` | tmux config and its helper scripts. |
+| `scripts/` | Shared commands such as `theme`, `svc`, and `dotlink`. `bootstrap` is separate and sets up SSH and tmux on Debian or Ubuntu. |
+
+Edit the files in the repo. The corresponding files in `~/.config` are links,
+not separate copies. New files need links before the desktop can use them.
+
+`system/etc/` and `system/repos/` contain optional system configs.
+`./setup` does not install these files.
 
 ## Check the result
 

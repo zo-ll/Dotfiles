@@ -1,4 +1,4 @@
 # Stable name for the AMD iGPU (PCI 0000:35:00.0) DRM card node.
 # labwc uses it in hybrid MUX mode: WLR_DRM_DEVICES=/dev/dri/amd-igpu
-# Installed by scripts/system-install.sh.
+# Optional ASUS laptop rule. ./setup does not install it.
 SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:35:00.0", SYMLINK+="dri/amd-igpu"

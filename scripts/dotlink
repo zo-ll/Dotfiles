@@ -1,9 +1,9 @@
 #!/bin/bash
-# stow.sh — GNU Stow replacement, zero deps
+# dotlink — link an app's config files into $HOME
 # Usage:
-#   ./stow.sh <pkg>         # symlink package into $HOME
-#   ./stow.sh -D <pkg>      # unlink package
-#   ./stow.sh *              # link all packages
+#   bash scripts/dotlink <pkg>                 # link a package
+#   bash scripts/dotlink -D <pkg>              # unlink a package
+#   bash scripts/dotlink --config-only <pkg>   # link only .config/ files
 #
 # A package is a directory under the repo root containing
 # files relative to $HOME. Example:
@@ -26,7 +26,7 @@ link_pkg() {
     local pkg_dir="$REPO/$pkg"
 
     if [ ! -d "$pkg_dir" ]; then
-        echo "stow.sh: package '$pkg' not found in $REPO" >&2
+        echo "dotlink: package '$pkg' not found in $REPO" >&2
         return 1
     fi
 
@@ -57,7 +57,7 @@ unlink_pkg() {
     local pkg_dir="$REPO/$pkg"
 
     if [ ! -d "$pkg_dir" ]; then
-        echo "stow.sh: package '$pkg' not found in $REPO" >&2
+        echo "dotlink: package '$pkg' not found in $REPO" >&2
         return 1
     fi
 

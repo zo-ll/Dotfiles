@@ -1,3 +1,2 @@
-Third-party dnf repositories that the master setup script (./setup) copies
-to /etc/yum.repos.d/ before it installs packages. They are not in
-system/etc/, because system-install.sh runs after the packages.
+Optional third-party Fedora repository definitions.
+The setup script does not copy them into /etc/yum.repos.d/.

@@ -4,10 +4,12 @@
 usage() {
   printf '%s\n' \
     'Usage: ./setup [--plan] [--no-login] [--with-dev]' \
+    '       ./setup --config-only [--plan]' \
     'Provision a minimal, bootable Fedora 44, Arch, or Debian 13 system.' \
-    '  --plan     Show the package commands and other changes. Make no changes.' \
-    '  --no-login Leave graphical login and the default boot target alone.' \
-    '  --with-dev Add Neovim, ripgrep, fd, fzf, and tmux.'
+    '  --plan        Show changes without applying them.' \
+    '  --no-login    Leave graphical login and the default boot target alone.' \
+    '  --with-dev    Add Neovim, ripgrep, fd, fzf, and tmux.' \
+    '  --config-only Link missing desktop configs and commands. Do not use sudo.'
 }
 
 die() { printf 'setup: %s\n' "$*" >&2; exit 1; }
@@ -69,12 +71,16 @@ select_packages() {
 
 show_command() { printf '  '; printf '%q ' "$@"; printf '\n'; }
 
+show_config_plan() {
+  printf '%s\n' 'User config: link desktop dotfiles and commands; initialize missing theme links.'
+}
+
 show_plan() {
   printf 'Platform: %s (x86_64)\nPackage commands:\n' "$PLATFORM"
   if (( ${#PACKAGE_REFRESH[@]} )); then show_command "${PACKAGE_REFRESH[@]}"; fi
   show_command "${PACKAGE_COMMAND[@]}" "${PACKAGES[@]}"
+  show_config_plan
   printf '%s\n' \
-    'User config: link desktop dotfiles and initialize missing theme links.' \
     'Audio: enable PipeWire and WirePlumber for the next user session.' \
     'Bluetooth: enable bluetooth.service at boot.' \
     'Network: keep the current network configuration and services.'
@@ -142,12 +148,18 @@ configure_login() (
   sudo systemctl set-default graphical.target
 )
 
+require_user_config() {
+  (( EUID != 0 )) || die 'Run as the user who will use the desktop, not root.'
+  [[ ${XDG_CONFIG_HOME:-$HOME/.config} == "$HOME/.config" ]] || die "Unset XDG_CONFIG_HOME or set it to $HOME/.config."
+}
+
 setup_main() {
-  local arg plan=0
+  local arg plan=0 config_only=0
   NO_LOGIN=0 WITH_DEV=0
   for arg in "$@"; do
     case $arg in
       --plan) plan=1 ;;
+      --config-only) config_only=1 ;;
       --no-login) NO_LOGIN=1 ;;
       --with-dev) WITH_DEV=1 ;;
       -h|--help) usage; return ;;
@@ -155,15 +167,23 @@ setup_main() {
     esac
   done
 
+  if (( config_only )); then
+    (( NO_LOGIN == 0 && WITH_DEV == 0 )) || die '--config-only cannot be combined with --no-login or --with-dev.'
+    show_config_plan
+    if (( plan )); then return; fi
+    require_user_config
+    setup_user_config
+    return
+  fi
+
   load_distro /etc/os-release "$(uname -m)"
   choose_login /etc/greetd/config.toml /etc/systemd/system/display-manager.service
   select_packages
   show_plan
   if (( plan )); then return; fi
 
-  (( EUID != 0 )) || die 'Run as your normal user. The installer uses sudo for system changes.'
+  require_user_config
   [[ -d /run/systemd/system ]] || die 'Run on a booted systemd host, not in a chroot or container.'
-  [[ ${XDG_CONFIG_HOME:-$HOME/.config} == "$HOME/.config" ]] || die "Unset XDG_CONFIG_HOME or set it to $HOME/.config."
   command -v "$MANAGER" >/dev/null || die "Missing package manager: $MANAGER."
   command -v sudo >/dev/null || die 'Install sudo and give this account sudo access, then run setup again.'
   sudo -v

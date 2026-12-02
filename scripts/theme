@@ -95,7 +95,7 @@ fi
 tmux source-file "$C/tmux/tmux.conf" 2>/dev/null || true
 
 if [[ $SYSTEM -eq 1 ]]; then
-  [[ -f "/etc/vtrgb-$NAME" ]] || { echo "theme: /etc/vtrgb-$NAME missing; run scripts/system-install.sh" >&2; exit 1; }
+  [[ -f "/etc/vtrgb-$NAME" ]] || { echo "theme: /etc/vtrgb-$NAME missing; see system/etc/vtrgb-$NAME in Dotfiles" >&2; exit 1; }
   sudo ln -sfn "vtrgb-$NAME" /etc/vtrgb-active
   sudo setvtrgb /etc/vtrgb-active
 fi

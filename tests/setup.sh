@@ -95,11 +95,21 @@ assert_in "$error" 'Unsupported distro: ubuntu'
 if error=$(load_distro "$tmp/os-release" aarch64 2>&1); then die 'Unexpected support for aarch64.'; fi
 assert_in "$error" 'Unsupported architecture: aarch64'
 
+output=$("$SETUP_REPO/setup" --config-only --plan)
+assert_in "$output" 'User config:'
+assert_not_in "$output" 'Package commands:'
+assert_not_in "$output" 'Login:'
+[[ -z $(find "$HOME" -mindepth 1 -print -quit) ]]
+
 mkdir -p "$HOME/.config/waybar" "$HOME/.config/foot" "$HOME/.local/bin"
 printf 'my waybar\n' >"$HOME/.config/waybar/config.jsonc"
 printf 'my theme\n' >"$HOME/.config/foot/theme.ini"
 printf 'my command\n' >"$HOME/.local/bin/svc"
-setup_user_config >/dev/null
+if (( EUID != 0 )); then
+  "$SETUP_REPO/setup" --config-only >/dev/null
+else
+  setup_user_config >/dev/null
+fi
 [[ -L $HOME/.config/labwc/rc.xml ]]
 [[ -L $HOME/.config/labwc/scripts/menu.sh ]]
 [[ -f $HOME/.config/waybar/colors.css ]]
@@ -113,5 +123,9 @@ snapshot() { find "$HOME" -printf '%p %l %T@\n' | sort; }
 before=$(snapshot)
 setup_user_config >/dev/null
 [[ $(snapshot) == "$before" ]]
+
+REPO="$SETUP_REPO" TARGET="$HOME" bash "$SETUP_REPO/scripts/dotlink" tmux >/dev/null
+[[ -x $HOME/.config/tmux/scripts/tmux-switch-session-picker ]]
+[[ ! -e $HOME/scripts && ! -e $HOME/tmux-switch-session-picker ]]
 
 printf 'Setup tests passed.\n'
