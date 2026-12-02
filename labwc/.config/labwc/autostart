@@ -19,11 +19,12 @@ fi
 wl-paste --watch cliphist store >/dev/null 2>&1 &
 
 LOCK="$HOME/.config/labwc/scripts/lock.sh"
-# Lock after 10 min idle (600 s), then turn the screen off.
+# Lock after 30 min on battery or 2 h on AC. Blank the display after 10 min.
 # swayidle waits while a logind idle inhibitor exists. audio-idle-inhibit.sh
 # holds one while audio plays, so a video does not lock the screen.
 swayidle -w \
-  timeout 600 "$LOCK" \
+  timeout 1800 "$LOCK --if-on-battery" \
+  timeout 7200 "$LOCK" \
   timeout 600 'wlopm --off \*' resume 'wlopm --on \*' \
   before-sleep "$HOME/.config/labwc/scripts/before-sleep.sh" \
   after-resume 'wlopm --on \*' >/dev/null 2>&1 &
