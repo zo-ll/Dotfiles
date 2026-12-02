@@ -95,11 +95,12 @@
     "breadcrumbs.enabled": false,
     "keyboard.dispatch": "keyCode",
     "editor.fontFamily": "'JetBrainsMono Nerd Font', monospace",
-    "editor.fontSize": 16,
+    "editor.fontSize": 17,
     "editor.glyphMargin": false,
     "editor.lineHeight": 2,
     "editor.lineNumbers": "off",
     "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', monospace",
+    "terminal.integrated.fontSize": 17,
     "terminal.integrated.env.linux": {
         "DOTFILES_NO_AUTO_TMUX": "1"
     },
