@@ -1,0 +1,8 @@
+# Started by labwc's autostart. It holds graphical-session.target active for
+# the labwc session, so units that require it, such as xdg-desktop-portal,
+# can start. labwc has no systemd integration of its own.
+[Unit]
+Description=labwc session
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target

@@ -4,6 +4,9 @@
 # Make the Wayland display available to the portals started by D-Bus.
 export XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-labwc}"
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1
+# Activate graphical-session.target. The portals require it, and without it
+# file dialogs (VSCodium Ctrl+O, browser pickers) and screen sharing fail.
+systemctl --user start labwc-session.target >/dev/null 2>&1
 
 # Look: wallpaper and anything else that only changes how the desktop looks.
 # shellcheck disable=SC1091
