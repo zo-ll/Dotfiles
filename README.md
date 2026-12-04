@@ -60,6 +60,7 @@ test the AMD desktop path before setting up NVIDIA offload.
 | `tmux/.config/tmux/` | tmux config and its helper scripts. |
 | `vscodium/.config/VSCodium/User/` | Optional VSCodium user settings. |
 | `vim/.vimrc` | Vim settings: mouse support and fzf.vim keys. Plugins stay in `~/.vim/pack`. |
+| `bash/.bashrc.d/` | Bash snippets that `~/.bashrc` sources. `zz-auto-tmux.sh` attaches tmux, except inside tmux, inside a Rex pane, or with `DOTFILES_NO_AUTO_TMUX=1`. Link with `bash scripts/dotlink bash`. |
 | `scripts/` | Shared commands such as `theme`, `svc`, and `dotlink`. `bootstrap` is separate and sets up SSH and tmux on Debian or Ubuntu. |
 
 Edit the files in the repo. The corresponding files in `~/.config` are links,
@@ -79,8 +80,8 @@ away first if you want the link.
 
 Run `bash scripts/dotlink --config-only vscodium` to link the settings.
 The command keeps any existing `~/.config/VSCodium/User/settings.json`.
-The integrated terminal sets `DOTFILES_NO_AUTO_TMUX=1`. If your `.bashrc`
-starts tmux automatically, make it skip the attach when this variable is `1`.
+The integrated terminal sets `DOTFILES_NO_AUTO_TMUX=1`, so
+`bash/.bashrc.d/zz-auto-tmux.sh` does not attach tmux there.
 These settings disable Workspace Trust. Enable it if you open unfamiliar workspaces.
 
 ## Check the result
