@@ -59,6 +59,7 @@ test the AMD desktop path before setting up NVIDIA offload.
 | `waybar/.config/waybar/` | Panel config and themes. No separate installer. |
 | `tmux/.config/tmux/` | tmux config and its helper scripts. |
 | `vscodium/.config/VSCodium/User/` | Optional VSCodium user settings. |
+| `vim/.vimrc` | Vim settings: mouse support and fzf.vim keys. Plugins stay in `~/.vim/pack`. |
 | `scripts/` | Shared commands such as `theme`, `svc`, and `dotlink`. `bootstrap` is separate and sets up SSH and tmux on Debian or Ubuntu. |
 
 Edit the files in the repo. The corresponding files in `~/.config` are links,
@@ -66,6 +67,13 @@ not separate copies. New files need links before the desktop can use them.
 
 `system/etc/` and `system/repos/` contain optional system configs.
 `./setup` does not install these files.
+
+## Vim settings
+
+Run `bash scripts/dotlink vim` to link `~/.vimrc`. The file is in your home
+folder, not in `~/.config/vim`, because Vim loads `~/.vim/pack` only with a
+home-folder vimrc. The command keeps an existing `~/.vimrc`. Move that file
+away first if you want the link.
 
 ## VSCodium settings
 
