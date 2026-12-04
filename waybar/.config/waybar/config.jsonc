@@ -42,7 +42,7 @@
     "format-ethernet": "󰈀  wired",
     "format-disconnected": "󰖪  off",
     "tooltip-format": "{ifname} {ipaddr}",
-    "on-click": "command -v nmtui >/dev/null && foot nmtui"
+    "on-click": "~/.config/labwc/scripts/wifi-menu.sh"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
