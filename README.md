@@ -58,6 +58,7 @@ test the AMD desktop path before setting up NVIDIA offload.
 | `labwc/.config/labwc/` | Session startup, idle timers, key bindings, and their helper scripts. |
 | `waybar/.config/waybar/` | Panel config and themes. No separate installer. |
 | `tmux/.config/tmux/` | tmux config and its helper scripts. |
+| `rex/.config/rex/` | Rex config: the tmux keys translated to Lua for the trex client. Link with `bash scripts/dotlink rex`, then run `rex config reload`. |
 | `vscodium/.config/VSCodium/User/` | Optional VSCodium user settings. |
 | `vim/.vimrc` | Vim settings: mouse support and fzf.vim keys. Plugins stay in `~/.vim/pack`. |
 | `bash/.bashrc.d/` | Bash snippets that `~/.bashrc` sources. `zz-auto-tmux.sh` attaches tmux, except inside tmux, inside a Rex pane, or with `DOTFILES_NO_AUTO_TMUX=1`. Link with `bash scripts/dotlink bash`. |

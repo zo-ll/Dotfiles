@@ -128,4 +128,7 @@ REPO="$SETUP_REPO" TARGET="$HOME" bash "$SETUP_REPO/scripts/dotlink" tmux >/dev/
 [[ -x $HOME/.config/tmux/scripts/tmux-switch-session-picker ]]
 [[ ! -e $HOME/scripts && ! -e $HOME/tmux-switch-session-picker ]]
 
+REPO="$SETUP_REPO" TARGET="$HOME" bash "$SETUP_REPO/scripts/dotlink" rex >/dev/null
+[[ -L $HOME/.config/rex/init.lua ]]
+
 printf 'Setup tests passed.\n'

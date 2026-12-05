@@ -86,7 +86,7 @@ install_base() {
     ok "Base packages installed (tmux, neovim, git, curl, gh)"
 }
 
-# ── Dotfiles (tmux only) ─────────────────────────────────────────────────
+# ── Dotfiles (tmux and Rex keys) ─────────────────────────────────────────
 install_dotfiles() {
     if [ -d "$HOME/.config-repo" ]; then
         info "Dotfiles already cloned, pulling latest"
@@ -97,7 +97,7 @@ install_dotfiles() {
     fi
 
     # Link packages with dotlink
-    bash "$HOME/.config-repo/scripts/dotlink" tmux
+    bash "$HOME/.config-repo/scripts/dotlink" tmux rex
 
     # Link scripts to ~/.local/bin
     mkdir -p "$HOME/.local/bin"
