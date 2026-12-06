@@ -18,6 +18,11 @@ rex.bind("alt+shift+l", "client.tab.next")
 rex.bind("alt+shift+left", "client.tab.previous")
 rex.bind("alt+shift+right", "client.tab.next")
 
+-- ── Window by number (prefix 1-9, as on the status line) ────────────────────
+for n = 1, 9 do
+  rex.bind("alt+q>" .. n, "window.focus", { number = n })
+end
+
 -- ── Quick detach (prefix d d) ───────────────────────────────────────────────
 rex.bind("alt+q>d>d", "client.detach")
 
