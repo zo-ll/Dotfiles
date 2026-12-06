@@ -18,20 +18,28 @@ set -euo pipefail
 
 APPID=1778820
 
-if command -v nvidia-smi >/dev/null 2>&1; then
-  export __NV_PRIME_RENDER_OFFLOAD=1
-  export __VK_LAYER_NV_optimus=NVIDIA_only
-  unset __EGL_VENDOR_LIBRARY_FILENAMES
-fi
-
 steam_pid() { pgrep -x steam 2>/dev/null | head -1 || true; }
 
 tell() { notify-send -a Tekken8 "$@" 2>/dev/null || printf '%s\n' "$@"; }
 
+# Test that nvidia-smi works, not that it exists: it is a symlink and stays one.
+# After a driver update the running kernel keeps the old module, so nvidia-smi
+# fails with "Driver/library version mismatch" until a reboot, and Vulkan
+# lists no NVIDIA device. Offload is impossible in that state.
+if nvidia-smi -L >/dev/null 2>&1; then
+  export __NV_PRIME_RENDER_OFFLOAD=1
+  export __VK_LAYER_NV_optimus=NVIDIA_only
+  unset __EGL_VENDOR_LIBRARY_FILENAMES
+else
+  tell "The NVIDIA driver is not ready; Tekken 8 will use the AMD iGPU and run slowly" \
+    "$(nvidia-smi 2>&1 | tail -1)" \
+    "A reboot after a driver update usually fixes this."
+fi
+
 pid="$(steam_pid)"
 if [[ -z "$pid" ]]; then
   # Start Steam here, so that Steam has the offload variables.
-  tell "Starting Steam on the NVIDIA GPU"
+  tell "Starting Steam"
   setsid steam >/dev/null 2>&1 &
   for _ in $(seq 1 60); do
     sleep 1
