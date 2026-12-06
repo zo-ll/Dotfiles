@@ -1,6 +1,6 @@
 -- Rex key bindings, translated from tmux/.config/tmux/tmux.conf.
 -- trex (the terminal client) performs these actions. The prefix is Alt+q:
--- "alt+q>p>3" is Alt+q, then p, then 3.
+-- "alt+q>p>n" is Alt+q, then p, then n.
 
 -- ── Pane navigation (global, no prefix) ─────────────────────────────────────
 rex.bind("alt+h", "pane.focus", { direction = "left" })
@@ -45,8 +45,5 @@ rex.bind("alt+q>s>l", "session.pick")
 -- ── Pane table (Alt+q p) ────────────────────────────────────────────────────
 rex.bind("alt+q>p>k", "pane.close")
 rex.bind("alt+q>p>q", "pane.close")
-rex.bind("alt+q>p>n", "pane.split", { direction = "down" })
-rex.bind("alt+q>p>3", "pane.split", { direction = "right", size = 30 })
-rex.bind("alt+q>p>5", "pane.split", { direction = "right", size = 50 })
-rex.bind("alt+q>p>7", "pane.split", { direction = "right", size = 70 })
+rex.bind("alt+q>p>n", "pane.split") -- layout: master-stack, horizontal or vertical
 rex.bind("alt+q>p>z", "pane.zoom")
