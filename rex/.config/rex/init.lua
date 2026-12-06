@@ -12,6 +12,9 @@ rex.bind("alt+down", "pane.focus", { direction = "down" })
 rex.bind("alt+up", "pane.focus", { direction = "up" })
 rex.bind("alt+right", "pane.focus", { direction = "right" })
 
+-- ── Floating terminal (global, no prefix) ───────────────────────────────────
+rex.bind("alt+f", "pane.toggle_floating")
+
 -- ── Window navigation (global, no prefix) ───────────────────────────────────
 rex.bind("alt+shift+h", "client.tab.previous")
 rex.bind("alt+shift+l", "client.tab.next")
