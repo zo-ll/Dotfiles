@@ -3,8 +3,15 @@
 # In hybrid MUX mode the desktop uses only Mesa (labwc environment sets
 # __EGL_VENDOR_LIBRARY_FILENAMES). Steam must not inherit that, and it needs
 # the PRIME offload variables. In dGPU mode these variables do no harm.
+#
+# Do not set __GLX_VENDOR_LIBRARY_NAME=nvidia. In hybrid mode XWayland runs on
+# the AMD iGPU, so that value breaks GLX window creation:
+#   X Error ... BadValue (integer parameter out of range for operation),
+#   GLX X_GLXCreateNewContext
+# Steam then fails in its update window, leaves an orphan process, and the
+# next start exits with "Steam is already running". Vulkan and PRIME offload
+# do not need it: games reach the NVIDIA GPU through __VK_LAYER_NV_optimus.
 unset __EGL_VENDOR_LIBRARY_FILENAMES
 export __NV_PRIME_RENDER_OFFLOAD=1
 export __VK_LAYER_NV_optimus=NVIDIA_only
-export __GLX_VENDOR_LIBRARY_NAME=nvidia
 exec /usr/bin/steam "$@"
