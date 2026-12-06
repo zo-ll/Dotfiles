@@ -47,3 +47,12 @@ rex.bind("alt+q>p>k", "pane.close")
 rex.bind("alt+q>p>q", "pane.close")
 rex.bind("alt+q>p>n", "pane.split") -- layout: master-stack, horizontal or vertical
 rex.bind("alt+q>p>z", "pane.zoom")
+
+-- ── Resize mode (Alt+q p r, until Escape) ───────────────────────────────────
+rex.mode("resize", { exclusive = true })
+rex.bind("alt+q>p>r", "client.mode.enter", { name = "resize" })
+for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { "k", "up" }, right = { "l", "right" } }) do
+  for _, key in ipairs(keys) do
+    rex.bind("resize/" .. key, "pane.resize", { direction = dir })
+  end
+end
