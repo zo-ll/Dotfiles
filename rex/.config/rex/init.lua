@@ -32,6 +32,9 @@ rex.bind("alt+q>d>d", "client.detach")
 -- ── Copy mode (prefix [) ────────────────────────────────────────────────────
 rex.bind("alt+q>[", "copy.enter")
 
+-- ── Undo the last close of a pane, window or session (prefix u) ─────────────
+rex.bind("alt+q>u", "session.undo_close")
+
 -- ── Window table (Alt+q w) ──────────────────────────────────────────────────
 rex.bind("alt+q>w>k", "window.close")
 rex.bind("alt+q>w>q", "window.close")
