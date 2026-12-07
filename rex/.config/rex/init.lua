@@ -47,6 +47,9 @@ rex.bind("alt+q>s>q", "session.destroy")
 rex.bind("alt+q>s>n", "session.new")
 rex.bind("alt+q>s>r", "session.rename")
 rex.bind("alt+q>s>l", "session.pick")
+rex.bind("alt+q>s>s", "session.save")
+rex.bind("alt+q>s>p", "session.restore")
+rex.bind("alt+q>s>d", "session.delete_saved")
 
 -- ── Pane table (Alt+q p) ────────────────────────────────────────────────────
 rex.bind("alt+q>p>k", "pane.close")
