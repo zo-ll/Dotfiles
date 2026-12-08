@@ -29,6 +29,9 @@ rex.bind("alt+q>[", "copy.enter")
 -- ── Undo the last close of a pane, window or session (prefix u) ─────────────
 rex.bind("alt+q>u", "session.undo_close")
 
+-- ── List of the keys (prefix h) ─────────────────────────────────────────────
+rex.bind("alt+q>h", "client.keys")
+
 -- ── Window table (Alt+q w) ──────────────────────────────────────────────────
 rex.bind("alt+q>w>k", "window.close")
 rex.bind("alt+q>w>q", "window.close")
