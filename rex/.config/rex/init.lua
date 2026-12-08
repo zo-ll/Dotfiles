@@ -15,12 +15,6 @@ rex.bind("alt+right", "pane.focus", { direction = "right" })
 -- ── Floating terminal (global, no prefix) ───────────────────────────────────
 rex.bind("alt+f", "pane.toggle_floating")
 
--- ── Window navigation (global, no prefix) ───────────────────────────────────
-rex.bind("alt+shift+h", "client.tab.previous")
-rex.bind("alt+shift+l", "client.tab.next")
-rex.bind("alt+shift+left", "client.tab.previous")
-rex.bind("alt+shift+right", "client.tab.next")
-
 -- ── Window by number (prefix 1-9, as on the status line) ────────────────────
 for n = 1, 9 do
   rex.bind("alt+q>" .. n, "window.focus", { number = n })
@@ -41,6 +35,13 @@ rex.bind("alt+q>w>q", "window.close")
 rex.bind("alt+q>w>n", "window.new")
 rex.bind("alt+q>w>r", "window.rename")
 
+-- ── Window mode (Alt+q w m, until Enter or Escape) ──────────────────────────
+rex.mode("window", { exclusive = true })
+rex.bind("alt+q>w>m", "client.mode.enter", { name = "window" })
+for _, key in ipairs({ "h", "left" }) do rex.bind("window/" .. key, "client.tab.previous") end
+for _, key in ipairs({ "l", "right" }) do rex.bind("window/" .. key, "client.tab.next") end
+rex.bind("window/enter", "client.mode.exit")
+
 -- ── Session table (Alt+q s) ─────────────────────────────────────────────────
 rex.bind("alt+q>s>k", "session.destroy")
 rex.bind("alt+q>s>q", "session.destroy")
@@ -57,7 +58,7 @@ rex.bind("alt+q>p>q", "pane.close")
 rex.bind("alt+q>p>n", "pane.split") -- layout: master-stack, horizontal or vertical
 rex.bind("alt+q>p>z", "pane.zoom")
 
--- ── Resize mode (Alt+q p r, until Escape) ───────────────────────────────────
+-- ── Resize mode (Alt+q p r, until Enter or Escape) ──────────────────────────
 rex.mode("resize", { exclusive = true })
 rex.bind("alt+q>p>r", "client.mode.enter", { name = "resize" })
 for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { "k", "up" }, right = { "l", "right" } }) do
@@ -65,6 +66,7 @@ for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { 
     rex.bind("resize/" .. key, "pane.resize", { direction = dir })
   end
 end
+rex.bind("resize/enter", "client.mode.exit")
 
 -- ── Remote mode (F12, until F12) ────────────────────────────────────────────
 -- For a tmux or trex inside this one, such as `ssh work` or `ssh work-trex`.
