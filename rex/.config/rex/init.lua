@@ -34,6 +34,7 @@ rex.bind("alt+q>w>k", "window.close")
 rex.bind("alt+q>w>q", "window.close")
 rex.bind("alt+q>w>n", "window.new")
 rex.bind("alt+q>w>r", "window.rename")
+rex.bind("alt+q>w>s", "window.send")
 
 -- ── Window mode (Alt+q w m, until Enter or Escape) ──────────────────────────
 rex.mode("window", { exclusive = true })
@@ -67,6 +68,16 @@ for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { 
   end
 end
 rex.bind("resize/enter", "client.mode.exit")
+
+-- ── Move mode (Alt+q p m, until Enter or Escape) ────────────────────────────
+rex.mode("move", { exclusive = true })
+rex.bind("alt+q>p>m", "client.mode.enter", { name = "move" })
+for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { "k", "up" }, right = { "l", "right" } }) do
+  for _, key in ipairs(keys) do
+    rex.bind("move/" .. key, "pane.move", { direction = dir })
+  end
+end
+rex.bind("move/enter", "client.mode.exit")
 
 -- ── Remote mode (F12, until F12) ────────────────────────────────────────────
 -- For a tmux or trex inside this one, such as `ssh work` or `ssh work-trex`.
