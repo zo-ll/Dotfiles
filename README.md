@@ -61,7 +61,7 @@ test the AMD desktop path before setting up NVIDIA offload.
 | `rex/.config/rex/` | Rex config: the tmux keys translated to Lua for the trex client. Link with `bash scripts/dotlink rex`, then run `rex config reload`. |
 | `vscodium/.config/VSCodium/User/` | Optional VSCodium user settings. |
 | `vim/.vimrc` | Vim settings: mouse support and fzf.vim keys. Plugins stay in `~/.vim/pack`. |
-| `bash/.bashrc.d/` | Bash snippets that `~/.bashrc` sources. `zz-auto-tmux.sh` attaches tmux, except inside tmux, inside a Rex pane, or with `DOTFILES_NO_AUTO_TMUX=1`. Link with `bash scripts/dotlink bash`. |
+| `bash/.bashrc.d/` | Bash snippets that `~/.bashrc` sources. `zz-auto-trex.sh` starts trex, except inside tmux, inside a Rex pane, or with `DOTFILES_NO_AUTO_TREX=1`. Link with `bash scripts/dotlink bash`. |
 | `scripts/` | Shared commands such as `theme`, `svc`, and `dotlink`. `bootstrap` is separate and sets up SSH and tmux on Debian or Ubuntu. |
 
 Edit the files in the repo. The corresponding files in `~/.config` are links,
@@ -81,8 +81,8 @@ away first if you want the link.
 
 Run `bash scripts/dotlink --config-only vscodium` to link the settings.
 The command keeps any existing `~/.config/VSCodium/User/settings.json`.
-The integrated terminal sets `DOTFILES_NO_AUTO_TMUX=1`, so
-`bash/.bashrc.d/zz-auto-tmux.sh` does not attach tmux there.
+The integrated terminal sets `DOTFILES_NO_AUTO_TREX=1`, so
+`bash/.bashrc.d/zz-auto-trex.sh` does not start trex there.
 These settings disable Workspace Trust. Enable it if you open unfamiliar workspaces.
 
 ## Check the result
