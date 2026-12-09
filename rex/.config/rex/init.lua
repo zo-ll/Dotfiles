@@ -82,52 +82,8 @@ for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { 
 end
 rex.bind("move/enter", "client.mode.exit")
 
--- ── Remote mode (F12, until F12) ────────────────────────────────────────────
+-- ── Pass keys (F12, until F12) ─────────────────────────────────────────────
 -- For a tmux or trex inside this one, such as `ssh work` or `ssh work-trex`.
--- All keys go to the pane. This loop must come after all other bindings.
-rex.action{
-  name = "pass_key",
-  title = "Pass Key to the Pane",
-  args = { key = "string" },
-  repeats = true,
-  run = function(ctx, args)
-    local mods, name = {}, args.key:match("[^+]+$")
-    for _, m in ipairs({ "shift", "ctrl", "alt", "super" }) do
-      if ("+" .. args.key):find("+" .. m .. "+", 1, true) then mods[#mods + 1] = m end
-    end
-    local char = #name == 1
-    local arrow = ({ left = true, right = true, up = true, down = true })[name]
-    rex.call("block.event", {
-      session_id = ctx.session_id,
-      block_id = ctx.block_id,
-      event = { type = "key", payload = {
-        key = char and "key_" .. name or arrow and "arrow_" .. name or name,
-        mods = table.concat(mods, "+"),
-        consumed_mods = "",
-        text = "",
-        unshifted_codepoint = char and name:byte() or 0,
-        composing = false,
-        action = "press",
-      } },
-    })
-  end,
-}
-rex.bind("f12", "client.mode.enter", { name = "remote" })
-rex.bind("remote/f12", "client.mode.exit")
-local passed = { f12 = true }
-local function pass(key)
-  if not passed[key] then
-    passed[key] = true
-    rex.bind("remote/" .. key, "pass_key", { key = key })
-  end
-end
-pass("escape") -- without this, Escape leaves the mode
-for _, b in ipairs(rex.bindings()) do
-  if not b.mode then pass(b.key:match("^[^>]+")) end
-end
-
--- trex from v0.2.8 passes every key itself, and hides its status line, so only
--- the inner one shows. Rex checks this newer binding of F12 first. An older trex
--- does not know client.pass_keys and uses the remote mode above. Remove that mode
--- when every trex is v0.2.8 or newer.
+-- trex sends every key to the pane, and hides its status line, so only the inner
+-- one shows.
 rex.bind("f12", "client.pass_keys")
