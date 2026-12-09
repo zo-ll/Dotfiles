@@ -125,3 +125,9 @@ pass("escape") -- without this, Escape leaves the mode
 for _, b in ipairs(rex.bindings()) do
   if not b.mode then pass(b.key:match("^[^>]+")) end
 end
+
+-- trex from v0.2.8 passes every key itself, and hides its status line, so only
+-- the inner one shows. Rex checks this newer binding of F12 first. An older trex
+-- does not know client.pass_keys and uses the remote mode above. Remove that mode
+-- when every trex is v0.2.8 or newer.
+rex.bind("f12", "client.pass_keys")
