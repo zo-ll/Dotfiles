@@ -32,6 +32,9 @@ rex.bind("alt+q>u", "session.undo_close")
 -- ── List of the keys (prefix h) ─────────────────────────────────────────────
 rex.bind("alt+q>h", "client.keys")
 
+-- ── Command palette (prefix c l) ────────────────────────────────────────────
+rex.bind("alt+q>c>l", "client.palette")
+
 -- ── Window table (Alt+q w) ──────────────────────────────────────────────────
 rex.bind("alt+q>w>k", "window.close")
 rex.bind("alt+q>w>q", "window.close")
