@@ -7,9 +7,12 @@
 # - inside tmux (TMUX is set)
 # - inside a Rex pane (Rex sets REX_BLOCK in every terminal it runs)
 # - when DOTFILES_NO_AUTO_TREX=1, as the VSCodium terminal sets it
+# - on a terminal with no size: WSL starts a hidden login shell at boot, and a
+#   trex in it takes panes from the real one and makes them small
 # rex server start does nothing when the server already runs.
 case $- in *i*) ;; *) return ;; esac
 if [ "${DOTFILES_NO_AUTO_TREX:-}" != 1 ] && [ -z "${TMUX:-}" ] && [ -z "${REX_BLOCK:-}" ] &&
+    [ "$(stty size 2>/dev/null)" != "0 0" ] &&
     command -v trex >/dev/null && command -v rex >/dev/null; then
     rex server start >/dev/null && trex
 fi
