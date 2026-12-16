@@ -15,6 +15,7 @@
     "power-profiles-daemon",
     "network",
     "pulseaudio",
+    "pulseaudio#mic",
     "backlight",
     "battery",
     "group/tray-svc",
@@ -56,6 +57,17 @@
     },
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  // Microphone state. Click to toggle mute; scroll to change the level.
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "tooltip-format": "{source_desc}: {source_volume}%",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "pavucontrol --tab=4",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
   },
   "backlight": {
     "format": "󰃟  {percent}%",

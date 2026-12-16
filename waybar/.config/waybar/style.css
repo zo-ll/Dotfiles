@@ -65,6 +65,10 @@ tooltip label { color: @text; }
 
 #pulseaudio       { color: @blue; }
 #pulseaudio.muted { color: @overlay0; }
+/* Microphone: red block when muted. The .mic rules also stop the speaker
+   mute state from dimming this block. */
+#pulseaudio.mic              { color: @blue; }
+#pulseaudio.mic.source-muted { color: @battery-alert-fg; background: @battery-low; }
 
 #backlight { color: @yellow; }
 
