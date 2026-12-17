@@ -85,6 +85,35 @@ for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { 
 end
 rex.bind("move/enter", "client.mode.exit")
 
+-- ── Nav mode, for a phone (Shift+Tab m, Alt+m or Alt+q m, until Escape, Enter or q)
+-- One plain key for each action, because a phone keyboard has no Alt.
+-- Only letters, digits, Tab and arrows: mobile terminals send them reliably.
+-- Shift+Tab is a prefix, so Shift+Tab Shift+Tab types a real Shift+Tab
+-- (ESC [ Z) into the pane, as for Claude Code.
+rex.mode("nav", { exclusive = true })
+rex.bind("shift+tab>m", "client.mode.enter", { name = "nav" })
+rex.bind("shift+tab>shift+tab", "com.superlogical.terminal.write", { data = "\27[Z" })
+rex.bind("alt+m", "client.mode.enter", { name = "nav" })
+rex.bind("alt+q>m", "client.mode.enter", { name = "nav" })
+for dir, keys in pairs({ left = { "h", "left" }, down = { "j", "down" }, up = { "k", "up" }, right = { "l", "right" } }) do
+  for _, key in ipairs(keys) do
+    rex.bind("nav/" .. key, "pane.focus", { direction = dir })
+  end
+end
+for n = 1, 9 do
+  rex.bind("nav/" .. n, "window.focus", { number = n })
+end
+for _, key in ipairs({ "n", "tab" }) do rex.bind("nav/" .. key, "client.tab.next") end
+rex.bind("nav/p", "client.tab.previous")
+rex.bind("nav/z", "pane.zoom")
+rex.bind("nav/f", "pane.toggle_floating")
+rex.bind("nav/s", "session.pick")
+rex.bind("nav/c", "client.palette")
+rex.bind("nav/y", "copy.enter")
+rex.bind("nav/u", "session.undo_close")
+rex.bind("nav/x", "client.keys")
+for _, key in ipairs({ "q", "enter" }) do rex.bind("nav/" .. key, "client.mode.exit") end
+
 -- ── Pass keys (F12, until F12) ─────────────────────────────────────────────
 -- For a tmux or trex inside this one, such as `ssh work` or `ssh work-trex`.
 -- trex sends every key to the pane, and hides its status line, so only the inner
